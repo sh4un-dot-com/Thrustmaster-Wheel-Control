@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+
 QMainWindow, QWidget#panel {
     background: %canvas%;
 }
@@ -181,42 +183,6 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
 }
 QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
     background: transparent;
-}
-QSlider:horizontal {
-    min-height: 20px;
-    max-height: 20px;
-}
-QSlider::groove:horizontal {
-    height: 4px;
-    border-radius: 2px;
-    background: %border%;
-}
-QSlider::sub-page:horizontal, QSlider::add-page:horizontal {
-    margin: 8px 0;
-    border-radius: 2px;
-}
-QSlider::sub-page:horizontal {
-    background: %accent%;
-}
-QSlider::add-page:horizontal {
-    background: %border%;
-}
-QSlider::handle:horizontal {
-    background: %surface%;
-    border: 2px solid %accent%;
-    height: 12px;
-    width: 12px;
-    margin: -6px 0;
-    border-radius: 8px;
-}
-QSlider::handle:horizontal:hover, QSlider:focus::handle:horizontal {
-    background: %accent%;
-}
-QSlider::sub-page:horizontal:disabled {
-    background: %border%;
-}
-QSlider::handle:horizontal:disabled {
-    border-color: %border%;
 }
 QToolTip {
     background: %surface%;

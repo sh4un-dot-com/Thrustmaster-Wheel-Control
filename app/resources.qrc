@@ -2,6 +2,8 @@
     <qresource prefix="/t150">
         <file>appearance.qss</file>
         <file>game-presets.xml</file>
+        <file>game-presets-t300rs.xml</file>
+        <file>game-presets-t248.xml</file>
         <file>icons/24.png</file>
         <file>icons/48.png</file>
         <file>icons/128.png</file>

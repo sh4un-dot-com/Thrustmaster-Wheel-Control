@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 #ifndef T150_CONTROL_SETTINGSWINDOW_H
 #define T150_CONTROL_SETTINGSWINDOW_H
 
@@ -23,7 +25,7 @@ class SettingsWindow : public QMainWindow {
     Q_CLASSINFO("D-Bus Interface", "org.t150driver.WheelSettings")
 
 public:
-    SettingsWindow(const QIcon &icon, const QString &driverDirectory);
+    SettingsWindow(const QIcon &icon, const QString &driversDirectory);
     ~SettingsWindow();
 
 public slots:
@@ -39,6 +41,7 @@ private slots:
     void filterPresets();
     void chooseSearchResult();
     void editSettings();
+    void rotationModeChanged(bool keepCurrent);
     void readWheel();
     void applySettings();
     void finishOperation();
@@ -58,12 +61,12 @@ private:
     void updateActions();
     void setStatus(const QString &message, bool error = false);
 
-    QString m_driverDirectory;
+    QString m_driversDirectory;
     QList<WheelDevice> m_devices;
     QList<GamePreset> m_games;
     QList<CustomProfile> m_profiles;
     WheelOperation *m_operation;
-    bool m_tmx;
+    WheelModel m_model;
     bool m_edited;
     bool m_loading;
     WheelSettings m_formBaseline;
@@ -81,8 +84,11 @@ private:
     QWidget *m_form;
     QSpinBox *m_rotation;
     QSlider *m_rotationSlider;
+    QCheckBox *m_keepRotation;
     QSpinBox *m_gain;
     QSpinBox *m_center;
+    QSlider *m_centerSlider;
+    QLabel *m_centerNote;
     QCheckBox *m_hardwareCenter;
     QSpinBox *m_spring;
     QSpinBox *m_damper;

@@ -163,6 +163,7 @@ if command -v dkms >/dev/null 2>&1; then
 		"/usr/src/t150-$VERSION/common"
 
 	find hid-t150 -maxdepth 1 -type f \( -name '*.c' -o -name '*.h' -o -name 'Makefile' \) \
+		! -name '*.mod.c' \
 		-exec cp -a {} "/usr/src/t150-$VERSION/hid-t150/" \;
 	cp ./common/t150_presets.h "/usr/src/t150-$VERSION/common/"
 	cp ./dkms_make.mak "/usr/src/t150-$VERSION/Makefile"

@@ -18,11 +18,12 @@ TOP=$(mktemp -d)
 trap 'rm -rf "$TOP"' EXIT
 
 mkdir -p "$TOP/$NAME/hid-t150" "$TOP/$NAME/files" "$TOP/$NAME/common"
-cp -a "$ROOT/hid-t150/"*.c "$ROOT/hid-t150/"*.h "$ROOT/hid-t150/Makefile" \
-	"$TOP/$NAME/hid-t150/"
+find "$ROOT/hid-t150" -maxdepth 1 -type f \( -name '*.c' -o -name '*.h' -o -name 'Makefile' \) \
+	! -name '*.mod.c' -exec cp -a {} "$TOP/$NAME/hid-t150/" \;
 cp -a "$ROOT/common/t150_presets.h" "$TOP/$NAME/common/"
-cp -a "$ROOT/dkms.conf" "$ROOT/dkms_make.mak" "$ROOT/LICENSE" "$ROOT/README.md" \
+cp -a "$ROOT/dkms.conf" "$ROOT/dkms_make.mak" "$ROOT/LICENSE" \
 	"$TOP/$NAME/"
+cp -a "$ROOT/docs/linux-driver.md" "$TOP/$NAME/README.md"
 cp -a "$ROOT/files/etc" "$ROOT/files/usr" "$TOP/$NAME/files/"
 
 mkdir -p "$HOME/rpmbuild/SOURCES" "$HOME/rpmbuild/SPECS"

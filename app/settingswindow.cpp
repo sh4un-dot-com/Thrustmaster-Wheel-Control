@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "settingswindow.h"
 #include "appearance.h"
 
@@ -13,6 +15,7 @@
 #include <QListWidget>
 #include <QMenu>
 #include <QMessageBox>
+#include <QPainter>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -20,6 +23,7 @@
 #include <QSlider>
 #include <QSpinBox>
 #include <QStyle>
+#include <QStyleOptionSlider>
 #include <QTabWidget>
 #include <QTextBrowser>
 #include <QThread>
@@ -48,6 +52,43 @@ protected:
 };
 
 namespace {
+class SettingSlider : public QSlider {
+public:
+    explicit SettingSlider(QWidget *parent) : QSlider(Qt::Horizontal, parent) {}
+
+protected:
+    void paintEvent(QPaintEvent *)
+    {
+        QStyleOptionSlider option;
+        initStyleOption(&option);
+        const QRect handle = style()->subControlRect(QStyle::CC_Slider, &option, QStyle::SC_SliderHandle, this);
+        const QRect groove = style()->subControlRect(QStyle::CC_Slider, &option, QStyle::SC_SliderGroove, this);
+        const qreal left = qMin(groove.left() + handle.width() / 2, handle.center().x());
+        const qreal right = qMax(groove.right() - handle.width() / 2, handle.center().x());
+        const qreal y = rect().center().y() + 0.5;
+        const QPointF thumb(handle.center().x(), y);
+        const QColor track = palette().color(QPalette::Mid);
+        const QColor accent = isEnabled() ? palette().color(QPalette::Link) : track;
+
+        QPainter paint(this);
+        paint.setRenderHint(QPainter::Antialiasing);
+        paint.setPen(QPen(track, 4, Qt::SolidLine, Qt::RoundCap));
+        paint.drawLine(QPointF(left, y), QPointF(right, y));
+        if (isEnabled()) {
+            paint.setPen(QPen(accent, 4, Qt::SolidLine, Qt::RoundCap));
+            paint.drawLine(QPointF(option.upsideDown ? right : left, y), thumb);
+        }
+        paint.setPen(QPen(accent, 2));
+        paint.setBrush(palette().color(QPalette::Base));
+        paint.drawEllipse(thumb, 6, 6);
+        if (hasFocus()) {
+            paint.setPen(QPen(accent, 1));
+            paint.setBrush(Qt::NoBrush);
+            paint.drawEllipse(thumb, 9, 9);
+        }
+    }
+};
+
 QString html(QString text)
 {
     return text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;");
@@ -63,10 +104,11 @@ QSpinBox *percentControl(QWidget *parent)
 
 QSlider *addControl(QFormLayout *form, const QString &title, QSpinBox *value)
 {
-    QSlider *slider = new QSlider(Qt::Horizontal, value->parentWidget());
+    QSlider *slider = new SettingSlider(value->parentWidget());
     slider->setRange(value->minimum(), value->maximum());
     slider->setAccessibleName(QString(title).remove('&'));
     slider->setMinimumWidth(80);
+    slider->setMinimumHeight(22);
     value->setFixedWidth(86);
     value->setAlignment(Qt::AlignRight);
     QObject::connect(slider, SIGNAL(valueChanged(int)), value, SLOT(setValue(int)));
@@ -111,12 +153,12 @@ int rawForce(int percent, int baseline)
     // Preserve the raw driver value when a displayed percentage is unchanged.
     if (baseline >= 0 && baseline <= 65535 && percent == forcePercent(baseline))
         return baseline;
-    return qRound(percent * 65535 / 100.0);
+    return forceFromPercent(percent);
 }
 }
 
-SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driverDirectory)
-    : m_driverDirectory(driverDirectory), m_operation(0), m_tmx(false),
+SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driversDirectory)
+    : m_driversDirectory(driversDirectory), m_operation(0), m_model(T150),
       m_edited(false), m_loading(false)
 {
     setWindowTitle(tr("Thrustmaster Wheel Settings"));
@@ -139,7 +181,7 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driverDirectory
     headings->setSpacing(1);
     QLabel *heading = new QLabel(tr("Wheel settings"), panel);
     makeHeading(heading, 10);
-    QLabel *models = new QLabel(tr("Thrustmaster T150 and TMX"), panel);
+    QLabel *models = new QLabel(tr("Thrustmaster T150, TMX, T300RS and T248"), panel);
     models->setObjectName("secondaryText");
     headings->addWidget(heading);
     headings->addWidget(models);
@@ -231,7 +273,7 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driverDirectory
     form->setHorizontalSpacing(16);
     form->setVerticalSpacing(7);
     m_rotation = new QSpinBox(m_form);
-    m_rotation->setRange(minimumRotation(), 1080);
+    m_rotation->setRange(minimumRotation(m_model), maximumRotation(m_model));
     m_rotation->setSuffix(QString::fromUtf8("°"));
     m_gain = percentControl(m_form);
     m_center = percentControl(m_form);
@@ -243,12 +285,18 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driverDirectory
     m_damper->setToolTip(tr("Scales damper effects sent by the game."));
     m_rotationSlider = addControl(form, tr("Steering &rotation"), m_rotation);
     m_rotationSlider->setPageStep(90);
+    m_keepRotation = new QCheckBox(tr("Keep the wheel’s current rotation"), m_form);
+    form->addRow(m_keepRotation);
     addControl(form, tr("Force feedback &gain"), m_gain);
     addControl(form, tr("S&pring effect"), m_spring);
     addControl(form, tr("&Damper effect"), m_damper);
-    addControl(form, tr("Autocenter &strength"), m_center);
+    m_centerSlider = addControl(form, tr("Autocenter &strength"), m_center);
     form->addRow(m_hardwareCenter);
     formPage->addLayout(form);
+    m_centerNote = new QLabel(tr("The game controls centering for this wheel."), m_form);
+    m_centerNote->setObjectName("secondaryText");
+    m_centerNote->setWordWrap(true);
+    formPage->addWidget(m_centerNote);
     m_rangeNote = new QLabel(m_form);
     m_rangeNote->setObjectName("rangeNote");
     m_rangeNote->setWordWrap(true);
@@ -287,6 +335,7 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driverDirectory
     connect(m_presets, SIGNAL(currentRowChanged(int)), this, SLOT(selectPreset()));
     connect(m_presets, SIGNAL(itemDoubleClicked(QListWidgetItem*)), this, SLOT(applySettings()));
     connect(m_rotation, SIGNAL(valueChanged(int)), this, SLOT(editSettings()));
+    connect(m_keepRotation, SIGNAL(toggled(bool)), this, SLOT(rotationModeChanged(bool)));
     connect(m_gain, SIGNAL(valueChanged(int)), this, SLOT(editSettings()));
     connect(m_center, SIGNAL(valueChanged(int)), this, SLOT(editSettings()));
     connect(m_hardwareCenter, SIGNAL(toggled(bool)), this, SLOT(editSettings()));
@@ -308,8 +357,8 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driverDirectory
     m_tray->show();
 
     QString catalogError;
-    m_games = loadGamePresets(catalogError);
-    m_profiles = loadCustomProfiles();
+    m_games = loadGamePresets(m_model, catalogError);
+    m_profiles = loadCustomProfiles(m_model);
     populatePresets(0);
     refreshDevices();
     updateAppearance();
@@ -417,10 +466,10 @@ void SettingsWindow::refreshDevices()
     if (m_operation)
         return;
 
-    const QList<WheelDevice> found = WheelDevice::discover(m_driverDirectory);
+    const QList<WheelDevice> found = WheelDevice::discover(m_driversDirectory);
     bool same = m_devicesBox->count() && found.size() == m_devices.size();
     for (int i = 0; same && i < found.size(); ++i)
-        same = found.at(i).id() == m_devices.at(i).id() && found.at(i).maxRotation == m_devices.at(i).maxRotation;
+        same = found.at(i).path == m_devices.at(i).path && found.at(i).maxRotation == m_devices.at(i).maxRotation;
     if (same)
         return;
 
@@ -429,17 +478,22 @@ void SettingsWindow::refreshDevices()
     m_devices = found;
     const bool blocked = m_devicesBox->blockSignals(true);
     m_devicesBox->clear();
-    int selected = 0;
+    int selected = -1;
+    int matchingModel = -1;
     for (int i = 0; i < m_devices.size(); ++i) {
         const WheelDevice &wheel = m_devices.at(i);
-        m_devicesBox->addItem(tr("Thrustmaster %1 (%2)").arg(wheel.name, wheel.id().section('.', -1)));
+        m_devicesBox->addItem(tr("Thrustmaster %1 (%2)").arg(wheelModelName(wheel.model), wheel.id().section('.', -1)));
         if (wheel.id() == previousId)
             selected = i;
+        if (wheel.model == m_model && matchingModel < 0)
+            matchingModel = i;
     }
     if (m_devices.isEmpty()) {
-        m_devicesBox->addItem(tr("T150 (offline preview)"));
-        m_devicesBox->addItem(tr("TMX (offline preview)"));
-        selected = m_tmx ? 1 : 0;
+        for (int i = 0; i < WheelModelCount; ++i)
+            m_devicesBox->addItem(tr("%1 (offline preview)").arg(wheelModelName(static_cast<WheelModel>(i))));
+        selected = m_model;
+    } else if (selected < 0) {
+        selected = qMax(0, matchingModel);
     }
     m_devicesBox->setCurrentIndex(selected);
     m_devicesBox->blockSignals(blocked);
@@ -447,13 +501,12 @@ void SettingsWindow::refreshDevices()
     const WheelDevice *wheel = selectedDevice();
     if (previousId.isEmpty() || !wheel || wheel->id() != previousId
         || wheel->maxRotation != m_rotation->maximum()) {
-        if (m_edited) {
+        if (m_edited && (!wheel || wheel->model == m_model)) {
             const WheelSettings draft = formSettings();
-            m_tmx = wheel ? wheel->name == "TMX" : selected == 1;
             setForm(draft);
             updateActions();
             setStatus(wheel ? tr("Wheel connected. Apply to send the displayed settings.")
-                            : tr("Connect a T150 or TMX to apply settings."));
+                            : tr("Connect a supported wheel to apply settings."));
         } else {
             selectDevice();
         }
@@ -462,32 +515,57 @@ void SettingsWindow::refreshDevices()
 
 void SettingsWindow::selectDevice()
 {
+    if (m_devicesBox->currentIndex() < 0)
+        return;
     const WheelDevice *wheel = selectedDevice();
-    m_tmx = wheel ? wheel->name == "TMX" : m_devicesBox->currentIndex() == 1;
-    selectPreset();
+    const WheelModel model = wheel ? wheel->model : static_cast<WheelModel>(m_devicesBox->currentIndex());
+    if (model == m_model) {
+        selectPreset();
+        return;
+    }
+
+    const GamePreset *current = selectedGame();
+    const QString gameId = current ? current->id : QString();
+    const int oldEntry = selectedEntry();
+    QString profileName;
+    if (oldEntry < 0 && hasHardwareCentering(m_model) && hasHardwareCentering(model))
+        profileName = m_profiles.at(-oldEntry - 1).name;
+    m_model = model;
+    m_profiles = loadCustomProfiles(model);
+    QString catalogError;
+    m_games = loadGamePresets(model, catalogError);
+    int entry = 0;
+    for (int i = 0; !profileName.isEmpty() && i < m_profiles.size(); ++i) {
+        if (m_profiles.at(i).name == profileName) {
+            entry = -i - 1;
+            break;
+        }
+    }
+    for (int i = 0; entry == 0 && i < m_games.size(); ++i) {
+        if (m_games.at(i).id == gameId)
+            entry = i + 1;
+    }
+    populatePresets(entry);
+    if (!catalogError.isEmpty())
+        setStatus(tr("Could not load game presets. %1").arg(catalogError), true);
 }
 
 void SettingsWindow::selectPreset()
 {
     const int entry = selectedEntry();
     const GamePreset *game = selectedGame();
-    WheelSettings settings = defaultWheelSettings();
+    WheelSettings settings = defaultWheelSettings(m_model);
     if (entry < 0)
         settings = m_profiles.at(-entry - 1).wheel;
-    if (entry > 0) {
+    if (entry > 0)
         settings = game->wheel;
-        if (m_tmx)
-            settings[Rotation] = game->tmxRotation;
-    }
 
-    if (entry == 0 && m_tmx)
-        settings[Rotation] = 900;
     m_title->setText(m_presets->currentItem() ? m_presets->currentItem()->text() : tr("Manual settings"));
     setForm(settings);
     m_edited = false;
     showGuide(game);
     updateActions();
-    setStatus(selectedDevice() ? QString() : tr("Connect a T150 or TMX to apply settings."));
+    setStatus(selectedDevice() ? QString() : tr("Connect a supported wheel to apply settings."));
     if (entry == 0 && selectedDevice())
         readWheel();
 }
@@ -517,11 +595,17 @@ void SettingsWindow::setForm(const WheelSettings &settings)
     m_loading = true;
     m_formBaseline = settings;
     const WheelDevice *wheel = selectedDevice();
-    const int maximum = wheel ? wheel->maxRotation : (m_tmx ? 900 : 1080);
-    m_rotation->setMaximum(maximum);
-    m_rotationSlider->setMaximum(maximum);
-    m_rotation->setValue(settings[Rotation]);
-    if (settings[Rotation] != m_rotation->value())
+    const int minimum = minimumRotation(m_model);
+    const int maximum = wheel ? wheel->maxRotation : maximumRotation(m_model);
+    m_rotation->setRange(minimum, maximum);
+    m_rotationSlider->setRange(minimum, maximum);
+    const GamePreset *game = selectedGame();
+    const bool hardwareCentering = hasHardwareCentering(m_model);
+    const bool keepCurrent = !hardwareCentering && settings[Rotation] == 0;
+    m_keepRotation->setVisible(keepCurrent || (game && game->wheel[Rotation] == 0));
+    m_keepRotation->setChecked(keepCurrent);
+    m_rotation->setValue(keepCurrent ? minimum : settings[Rotation]);
+    if (!keepCurrent && settings[Rotation] != m_rotation->value())
         m_rangeNote->setText(tr("The requested %1° is outside the driver’s range. The wheel will use %2°.")
                                   .arg(settings[Rotation]).arg(m_rotation->value()));
     else
@@ -530,6 +614,10 @@ void SettingsWindow::setForm(const WheelSettings &settings)
     m_gain->setValue(forcePercent(settings[Gain]));
     m_center->setValue(forcePercent(settings[AutoCenter]));
     m_hardwareCenter->setChecked(settings[HardwareCenter]);
+    m_center->setEnabled(hardwareCentering);
+    m_centerSlider->setEnabled(hardwareCentering);
+    m_hardwareCenter->setEnabled(hardwareCentering);
+    m_centerNote->setVisible(!hardwareCentering);
     m_spring->setValue(settings[Spring]);
     m_damper->setValue(settings[Damper]);
     m_loading = false;
@@ -537,10 +625,22 @@ void SettingsWindow::setForm(const WheelSettings &settings)
 
 WheelSettings SettingsWindow::formSettings() const
 {
-    const WheelSettings settings = {{m_rotation->value(), rawForce(m_gain->value(), m_formBaseline[Gain]),
+    const WheelSettings settings = {{m_keepRotation->isChecked() ? 0 : m_rotation->value(),
+                                     rawForce(m_gain->value(), m_formBaseline[Gain]),
                                      rawForce(m_center->value(), m_formBaseline[AutoCenter]), m_hardwareCenter->isChecked(),
                                      m_spring->value(), m_damper->value()}};
     return settings;
+}
+
+void SettingsWindow::rotationModeChanged(bool keepCurrent)
+{
+    m_rotation->setSpecialValueText(keepCurrent ? tr("Current") : QString());
+    m_rotation->setValue(keepCurrent ? m_rotation->minimum() : m_rotation->maximum());
+    m_rotation->setEnabled(!keepCurrent);
+    m_rotationSlider->setEnabled(!keepCurrent);
+    if (keepCurrent)
+        m_rangeNote->hide();
+    editSettings();
 }
 
 void SettingsWindow::editSettings()
@@ -551,7 +651,7 @@ void SettingsWindow::editSettings()
     if (sender() == m_rotation)
         m_rangeNote->hide();
     setStatus(selectedDevice() ? tr("Apply to send the displayed settings to the wheel.")
-                               : tr("Connect a T150 or TMX to apply settings."));
+                               : tr("Connect a supported wheel to apply settings."));
 }
 
 void SettingsWindow::showGuide(const GamePreset *game)
@@ -564,8 +664,11 @@ void SettingsWindow::showGuide(const GamePreset *game)
 
     const QPalette colors = qApp->palette();
     const QString surface = colors.color(QPalette::AlternateBase).name();
+    const QString guideIntro = m_model == T248
+        ? tr("Use these values in the game and in the T248’s on-wheel menu.")
+        : tr("Use these values when configuring the game.");
     QString guide = "<body style=\"color:" + colors.color(QPalette::Text).name() + "\"><p>"
-                  + html(tr("Use these values when configuring the game.")) + "</p>";
+                  + html(guideIntro) + "</p>";
     for (const QString &note : game->notes)
         guide += "<p>" + html(note) + "</p>";
     for (const GuideSection &section : game->guide) {
@@ -637,7 +740,7 @@ void SettingsWindow::finishOperation()
     if (!operation->succeeded) {
         setStatus(operation->error, true);
     } else if (operation->applying) {
-        setStatus(tr("Settings applied to Thrustmaster %1.").arg(operation->wheel.name));
+        setStatus(tr("Settings applied to Thrustmaster %1.").arg(wheelModelName(operation->wheel.model)));
     } else {
         // The Manual entry shows live values. The selected game remains available for reloading.
         const bool blocked = m_presets->blockSignals(true);
@@ -648,7 +751,7 @@ void SettingsWindow::finishOperation()
         showGuide(0);
         setForm(operation->settings);
         m_edited = false;
-        setStatus(tr("Read current settings from Thrustmaster %1.").arg(operation->wheel.name));
+        setStatus(tr("Read current settings from Thrustmaster %1.").arg(wheelModelName(operation->wheel.model)));
     }
     operation->deleteLater();
     updateActions();
@@ -658,6 +761,8 @@ void SettingsWindow::saveProfile()
 {
     const int entry = selectedEntry();
     const GamePreset *game = selectedGame();
+    const QString gameId = game ? game->id : QString();
+    const WheelModel model = m_model;
     const WheelSettings draft = formSettings();
     const QString current = entry < 0 ? m_profiles.at(-entry - 1).name : QString();
     bool accepted = false;
@@ -667,7 +772,7 @@ void SettingsWindow::saveProfile()
         return;
 
     // Reload first so profiles written by another instance are visible here.
-    const QList<CustomProfile> profiles = loadCustomProfiles();
+    const QList<CustomProfile> profiles = loadCustomProfiles(model);
     for (const CustomProfile &profile : profiles) {
         if (profile.name.toCaseFolded() == name.toCaseFolded() &&
             QMessageBox::question(this, tr("Replace profile"), tr("Replace the existing profile “%1”?").arg(profile.name),
@@ -675,17 +780,19 @@ void SettingsWindow::saveProfile()
             return;
     }
 
-    const CustomProfile profile = {name, game ? game->id : QString(), draft};
-    if (!saveCustomProfile(profile)) {
+    const CustomProfile profile = {name, gameId, draft};
+    if (!saveCustomProfile(model, profile)) {
         setStatus(tr("Could not save the profile to your desktop settings."), true);
         return;
     }
-    m_profiles = loadCustomProfiles();
-    m_search->clear();
-    for (int i = 0; i < m_profiles.size(); ++i) {
-        if (m_profiles.at(i).name == name) {
-            populatePresets(-i - 1);
-            break;
+    if (model == m_model || (hasHardwareCentering(model) && hasHardwareCentering(m_model))) {
+        m_profiles = loadCustomProfiles(model);
+        m_search->clear();
+        for (int i = 0; i < m_profiles.size(); ++i) {
+            if (m_profiles.at(i).name == name) {
+                populatePresets(-i - 1);
+                break;
+            }
         }
     }
     setStatus(tr("Saved profile “%1”.").arg(name));
@@ -697,14 +804,17 @@ void SettingsWindow::deleteProfile()
     if (entry >= 0)
         return;
     const QString name = m_profiles.at(-entry - 1).name;
+    const WheelModel model = m_model;
     if (QMessageBox::question(this, tr("Delete profile"), tr("Delete the profile “%1”?").arg(name),
                               QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
         return;
-    if (!removeCustomProfile(name)) {
+    if (!removeCustomProfile(model, name)) {
         setStatus(tr("Could not delete the saved profile."), true);
         return;
     }
-    m_profiles = loadCustomProfiles();
-    m_search->clear();
-    populatePresets(0);
+    if (model == m_model || (hasHardwareCentering(model) && hasHardwareCentering(m_model))) {
+        m_profiles = loadCustomProfiles(model);
+        m_search->clear();
+        populatePresets(0);
+    }
 }

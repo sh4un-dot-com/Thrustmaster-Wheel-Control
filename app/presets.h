@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 #ifndef T150_CONTROL_PRESETS_H
 #define T150_CONTROL_PRESETS_H
 
@@ -17,12 +19,11 @@ struct GamePreset {
     QString name;
     QUrl source;
     WheelSettings wheel;
-    int tmxRotation;
     QList<GuideSection> guide;
     QStringList notes;
 };
 
-QList<GamePreset> loadGamePresets(QString &error);
+QList<GamePreset> loadGamePresets(WheelModel model, QString &error);
 
 struct CustomProfile {
     QString name;
@@ -30,8 +31,8 @@ struct CustomProfile {
     WheelSettings wheel;
 };
 
-QList<CustomProfile> loadCustomProfiles();
-bool saveCustomProfile(const CustomProfile &profile);
-bool removeCustomProfile(const QString &name);
+QList<CustomProfile> loadCustomProfiles(WheelModel model);
+bool saveCustomProfile(WheelModel model, const CustomProfile &profile);
+bool removeCustomProfile(WheelModel model, const QString &name);
 
 #endif

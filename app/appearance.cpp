@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "appearance.h"
 
 #include <QApplication>
@@ -54,6 +56,7 @@ void applyAppearance(bool dark)
     palette.setColor(QPalette::Text, values.value("text"));
     palette.setColor(QPalette::Button, values.value("field"));
     palette.setColor(QPalette::ButtonText, values.value("text"));
+    palette.setColor(QPalette::Mid, values.value("border"));
     palette.setColor(QPalette::Highlight, values.value("selection"));
     palette.setColor(QPalette::HighlightedText, values.value("selectedText"));
     palette.setColor(QPalette::ToolTipBase, values.value("surface"));

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "settingswindow.h"
 
 #include <QApplication>
@@ -16,6 +18,9 @@ int main(int argc, char **argv)
 #endif
     app.setOrganizationName("t150-driver-x");
     app.setApplicationName("t150-control");
+#if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+    app.setApplicationDisplayName(QCoreApplication::translate("SettingsWindow", "Thrustmaster Wheel Settings"));
+#endif
 #if QT_VERSION >= QT_VERSION_CHECK(5, 7, 0)
     app.setDesktopFileName("t150-control");
 #endif
@@ -36,7 +41,7 @@ int main(int argc, char **argv)
     app.setWindowIcon(icon);
 
     // Export the object before claiming the service name so it is ready from the first call.
-    SettingsWindow window(icon, "/sys/bus/hid/drivers/hid-t150");
+    SettingsWindow window(icon, "/sys/bus/hid/drivers");
     if (bus.isConnected()
         && bus.registerObject(object, &window, QDBusConnection::ExportScriptableSlots)
         && !bus.registerService(service)) {

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Allow wheel settings writes for T300RS and T248 bound to hid-tmff2.
+# The input device's uaccess tag does not cover these HID sysfs attributes.
+ACTION=="add|bind", SUBSYSTEM=="hid", DRIVER=="tmff2|hid-tmff-new", KERNEL=="0003:044F:B66[D-F].*|0003:044F:B696.*", RUN+="/bin/chmod 0666 %S%p/range %S%p/gain %S%p/spring_level %S%p/damper_level"

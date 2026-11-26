@@ -1,6 +1,6 @@
-#include "presets.h"
+// SPDX-License-Identifier: GPL-3.0-only
 
-#include "../common/t150_presets.h"
+#include "presets.h"
 
 #include <QFile>
 #include <QSettings>
@@ -33,21 +33,29 @@ GuideSection readSection(QXmlStreamReader &xml)
     return group;
 }
 
-GamePreset readGame(QXmlStreamReader &xml)
+GamePreset readGame(QXmlStreamReader &xml, WheelModel model)
 {
     GamePreset game;
     game.id = xml.attributes().value("id").toString();
     game.name = xml.attributes().value("name").toString();
-    game.source = QUrl(QString("https://www.briankoponen.com/%1-thrustmaster-tmx-t150-settings/").arg(game.id));
-    game.wheel = defaultWheelSettings();
-    game.tmxRotation = 0;
+    QString source = xml.attributes().value("source").toString();
+    if (source.isEmpty() && hasHardwareCentering(model))
+        source = QString("https://www.briankoponen.com/%1-thrustmaster-tmx-t150-settings/").arg(game.id);
+    game.source = QUrl(source);
+    game.wheel = defaultWheelSettings(model);
+    bool hasWheel = false;
     while (xml.readNextStartElement()) {
         if (xml.name() == QLatin1String("wheel")) {
-            game.wheel[Rotation] = attribute(xml, "rotation", 1, 1080);
-            game.tmxRotation = xml.attributes().hasAttribute("tmx-rotation")
-                ? attribute(xml, "tmx-rotation", 1, 900) : game.wheel[Rotation];
+            hasWheel = true;
+            // Guides can leave rotation to the car instead of prescribing a fixed angle.
+            if (xml.attributes().value("rotation") == QLatin1String("current"))
+                game.wheel[Rotation] = 0;
+            else if (model == TMX && xml.attributes().hasAttribute("tmx-rotation"))
+                game.wheel[Rotation] = attribute(xml, "tmx-rotation", 1, 900);
+            else
+                game.wheel[Rotation] = attribute(xml, "rotation", 1, 1080);
             const int gain = attribute(xml, "gain", 0, 100);
-            game.wheel[Gain] = T150_GAIN_PCT(gain);
+            game.wheel[Gain] = forceFromPercent(gain);
             game.wheel[Spring] = attribute(xml, "spring", 0, 100);
             game.wheel[Damper] = attribute(xml, "damper", 0, 100);
             xml.skipCurrentElement();
@@ -59,7 +67,8 @@ GamePreset readGame(QXmlStreamReader &xml)
             xml.skipCurrentElement();
         }
     }
-    if (!xml.hasError() && (game.id.isEmpty() || game.name.isEmpty() || !game.tmxRotation || game.guide.isEmpty()))
+    if (!xml.hasError() && (game.id.isEmpty() || game.name.isEmpty() || !hasWheel || game.guide.isEmpty()
+                           || game.source.scheme() != "https" || game.source.host() != "www.briankoponen.com"))
         xml.raiseError(QString("Incomplete game preset %1.").arg(game.id));
     return game;
 }
@@ -68,11 +77,24 @@ QString profileKey(const QString &name)
 {
     return QString::fromLatin1(name.toCaseFolded().toUtf8().toHex());
 }
+
+void beginProfileGroup(QSettings &config, WheelModel model)
+{
+    config.beginGroup("profiles");
+    // Keep the existing shared T150/TMX profile directory.
+    if (!hasHardwareCentering(model))
+        config.beginGroup(QLatin1String(wheelModelName(model)));
+}
 }
 
-QList<GamePreset> loadGamePresets(QString &error)
+QList<GamePreset> loadGamePresets(WheelModel model, QString &error)
 {
-    QFile file(":/t150/game-presets.xml");
+    const char *resource = ":/t150/game-presets.xml";
+    if (model == T300RS)
+        resource = ":/t150/game-presets-t300rs.xml";
+    if (model == T248)
+        resource = ":/t150/game-presets-t248.xml";
+    QFile file{QLatin1String(resource)};
     if (!file.open(QIODevice::ReadOnly)) {
         error = file.errorString();
         return QList<GamePreset>();
@@ -82,7 +104,7 @@ QList<GamePreset> loadGamePresets(QString &error)
     if (xml.readNextStartElement() && xml.name() == QLatin1String("presets")) {
         while (xml.readNextStartElement()) {
             if (xml.name() == QLatin1String("game"))
-                games.append(readGame(xml));
+                games.append(readGame(xml, model));
             else
                 xml.skipCurrentElement();
         }
@@ -96,10 +118,10 @@ QList<GamePreset> loadGamePresets(QString &error)
     return games;
 }
 
-QList<CustomProfile> loadCustomProfiles()
+QList<CustomProfile> loadCustomProfiles(WheelModel model)
 {
     QSettings config;
-    config.beginGroup("profiles");
+    beginProfileGroup(config, model);
     QList<CustomProfile> profiles;
     for (const QString &key : config.childKeys()) {
         const QVariantList data = config.value(key).toList();
@@ -115,10 +137,10 @@ QList<CustomProfile> loadCustomProfiles()
     return profiles;
 }
 
-bool saveCustomProfile(const CustomProfile &profile)
+bool saveCustomProfile(WheelModel model, const CustomProfile &profile)
 {
     QSettings config;
-    config.beginGroup("profiles");
+    beginProfileGroup(config, model);
     QVariantList data;
     data << profile.name << profile.gameId;
     for (int value : profile.wheel.values)
@@ -128,10 +150,10 @@ bool saveCustomProfile(const CustomProfile &profile)
     return config.status() == QSettings::NoError;
 }
 
-bool removeCustomProfile(const QString &name)
+bool removeCustomProfile(WheelModel model, const QString &name)
 {
     QSettings config;
-    config.beginGroup("profiles");
+    beginProfileGroup(config, model);
     config.remove(profileKey(name));
     config.sync();
     return config.status() == QSettings::NoError;

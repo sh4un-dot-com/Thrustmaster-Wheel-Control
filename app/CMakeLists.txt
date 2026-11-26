@@ -1,8 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-only
+
 cmake_minimum_required(VERSION 3.10)
 project(t150-control LANGUAGES CXX)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    message(FATAL_ERROR "t150-control requires the Linux hid-t150 driver.")
+    message(FATAL_ERROR "t150-control requires Linux sysfs wheel drivers.")
 endif()
 
 set(T150_QT_MAJOR "" CACHE STRING "Qt major version (4, 5, 6, or empty for auto)")
@@ -19,9 +21,11 @@ endif()
 set(CMAKE_CXX_STANDARD 11)
 if(T150_QT_MAJOR STREQUAL "4")
     find_package(Qt4 4.8 REQUIRED QtCore QtGui QtDBus)
+    set(core_library Qt4::QtCore)
     set(app_libraries Qt4::QtGui Qt4::QtDBus)
 elseif(T150_QT_MAJOR MATCHES "^[56]$")
     find_package(Qt${T150_QT_MAJOR} REQUIRED COMPONENTS Widgets DBus)
+    set(core_library Qt${T150_QT_MAJOR}::Core)
     set(app_libraries Qt${T150_QT_MAJOR}::Widgets Qt${T150_QT_MAJOR}::DBus)
     if(T150_QT_MAJOR STREQUAL "6")
         set(CMAKE_CXX_STANDARD 17)
@@ -33,12 +37,24 @@ endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
-add_executable(t150-control appearance.cpp main.cpp presets.cpp settingswindow.cpp wheel.cpp resources.qrc)
-target_link_libraries(t150-control PRIVATE ${app_libraries})
+add_library(t150-settings STATIC presets.cpp wheel.cpp)
+target_include_directories(t150-settings PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(t150-settings PUBLIC ${core_library})
+
+add_executable(t150-control appearance.cpp main.cpp settingswindow.cpp resources.qrc)
+target_link_libraries(t150-control PRIVATE t150-settings ${app_libraries})
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(t150-settings-test tests/settings.cpp resources.qrc)
+    target_link_libraries(t150-settings-test PRIVATE t150-settings)
+    add_test(NAME wheel-settings COMMAND t150-settings-test)
+endif()
 
 include(GNUInstallDirs)
 install(TARGETS t150-control RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(FILES t150-control.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
+install(FILES COPYING DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/t150-control")
 foreach(size IN ITEMS 24 48 128)
     install(FILES "icons/${size}.png"
         DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/${size}x${size}/apps"

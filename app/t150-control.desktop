@@ -2,9 +2,9 @@
 Version=1.0
 Type=Application
 Name=Thrustmaster Wheel Settings
-Comment=Configure a Thrustmaster T150 or TMX racing wheel
+Comment=Configure a Thrustmaster T150, TMX, T300RS or T248 racing wheel
 Exec=t150-control
 Icon=t150-control
 Terminal=false
 Categories=Settings;HardwareSettings;
-Keywords=Thrustmaster;T150;TMX;Steering;Force Feedback;Racing;
+Keywords=Thrustmaster;T150;TMX;T300RS;T248;Steering;Force Feedback;Racing;

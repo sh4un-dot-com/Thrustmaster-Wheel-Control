@@ -1,0 +1,1840 @@
+<?xml version='1.0' encoding='utf-8'?>
+<presets>
+    <!-- Setting values and menu labels from Brian Koponen. Each game links to its source. -->
+    <game id="american-truck-simulator" name="American Truck Simulator" source="https://www.briankoponen.com/american-truck-simulator-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Gameplay → Truck Physics">
+            <setting name="Uneven Surface Simulation">75%</setting>
+        </group>
+        <group name="Options → Controls → Controller">
+            <setting name="Controller Subtype">Wheel</setting>
+            <setting name="Steering Sensitivity">0.40</setting>
+            <setting name="Steering Non-linearity">0.00</setting>
+            <setting name="Steering Animation Range">1080°</setting>
+        </group>
+        <group name="Options → Controls → Controller Feedback">
+            <setting name="Force Feedback">Checked</setting>
+            <setting name="Overall Gain">200%</setting>
+            <setting name="Centering at High Speed">100%</setting>
+            <setting name="Centering at Low Speed">65%</setting>
+            <setting name="Internal Friction">50%</setting>
+            <setting name="Engine Resonance">7%</setting>
+            <setting name="Terrain Surface">20%</setting>
+            <setting name="Bumps">100%</setting>
+            <setting name="Collisions">100%</setting>
+            <setting name="Gearbox Grind">32%</setting>
+            <setting name="Understeer Slip">50%</setting>
+            <setting name="Assisted Steering">60%</setting>
+        </group>
+    </game>
+    <game id="assetto-corsa" name="Assetto Corsa" source="https://www.briankoponen.com/assetto-corsa-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>The guide uses FFBClip to tune gain while driving.</note>
+        <group name="Options → Controls → Advanced → Steering Settings">
+            <setting name="Gamma">1.00</setting>
+            <setting name="Filter">0.00</setting>
+            <setting name="Speed Sensitivity">0.00</setting>
+        </group>
+        <group name="Options → Controls → Advanced → Force Feedback">
+            <setting name="Gain">100%</setting>
+            <setting name="Filter">0%</setting>
+            <setting name="Minimum Force">5%</setting>
+            <setting name="Kerb Effect">10%</setting>
+            <setting name="Road Effect">0%</setting>
+            <setting name="Slip Effect">0%</setting>
+            <setting name="ABS Effect">10%</setting>
+            <setting name="Enhanced Understeer Effect">Disabled</setting>
+            <setting name="Half FFB Update Rate">Disabled</setting>
+        </group>
+    </game>
+    <game id="assetto-corsa-competizione" name="Assetto Corsa Competizione" source="https://www.briankoponen.com/assetto-corsa-competizione-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>The full guide describes SimHub’s Hardware Steering Lock plugin and lists per-car angles.</note>
+        <group name="Options → Controls → Force Feedback">
+            <setting name="Gain">90%</setting>
+            <setting name="Minimum Force">5%</setting>
+            <setting name="Damper">0%</setting>
+            <setting name="Dynamic Damping">30%</setting>
+            <setting name="Road Effects">0%</setting>
+            <setting name="Frequency">400 Hz</setting>
+            <setting name="Steer Lock">10°</setting>
+            <setting name="Steer Linearity">1.00</setting>
+            <setting name="Brake Gamma">1.00</setting>
+            <setting name="Gearshift Debouncing">50ms</setting>
+            <setting name="Manufacturer Extras">Enabled</setting>
+        </group>
+        <group name="GT3 steering angles">
+            <setting name="Ferrari, McLaren">480°</setting>
+            <setting name="BMW">560°</setting>
+            <setting name="Lamborghini Huracán, Honda">620°</setting>
+            <setting name="Aston Martin, Bentley, Mercedes, Nissan, Lexus">640°</setting>
+            <setting name="Audi, Jaguar, Lamborghini Gallardo">720°</setting>
+            <setting name="Porsche">800°</setting>
+        </group>
+        <group name="GT4 steering angles">
+            <setting name="McLaren">480°</setting>
+            <setting name="BMW, Mercedes">500°</setting>
+            <setting name="KTM">580°</setting>
+            <setting name="Aston Martin">640°</setting>
+            <setting name="Alpine, Audi, Camaro, Ginetta">720°</setting>
+            <setting name="Porsche">800°</setting>
+            <setting name="Maserati">900°</setting>
+        </group>
+    </game>
+    <game id="assetto-corsa-evo" name="Assetto Corsa EVO" source="https://www.briankoponen.com/assetto-corsa-evo-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Controls → Thrustmaster TX / T300 → Settings">
+            <setting name="Steering Lock">1080°</setting>
+            <setting name="FFB Gain">70%</setting>
+            <setting name="Dynamic Damping">25%</setting>
+            <setting name="Minimum Damper">0%</setting>
+            <setting name="Damper Gain">15%</setting>
+            <setting name="Audio-based FFB Effects">0%</setting>
+            <setting name="Curbs Effects">0%</setting>
+            <setting name="Road Effects">20%</setting>
+            <setting name="Tyre Slips Effects">15%</setting>
+            <setting name="ABS Effects">10%</setting>
+        </group>
+    </game>
+    <game id="assetto-corsa-rally" name="Assetto Corsa Rally" source="https://www.briankoponen.com/assetto-corsa-rally-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Inputs → Input Bindings">
+            <setting name="Active Controller Device">Racing Wheel</setting>
+        </group>
+        <group name="Settings → Inputs → Force Feedback">
+            <setting name="Gain">140</setting>
+            <setting name="Minimum Force">2</setting>
+            <setting name="Damper">50</setting>
+            <setting name="Steering Lock">1080</setting>
+            <setting name="Wheel Soft Lock">On</setting>
+            <setting name="Advanced Force Feedback Gain">0</setting>
+        </group>
+    </game>
+    <game id="automobilista" name="Automobilista" source="https://www.briankoponen.com/automobilista-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Game Settings → Controls → Settings">
+            <setting name="Controller Type">Wheel</setting>
+            <setting name="Auto Steering Rotation">On</setting>
+            <setting name="Force Feedback Effects">Pure 360Hz</setting>
+            <setting name="Force Feedback Strength">100%</setting>
+            <setting name="FFB Low Force Boost">46%</setting>
+            <setting name="Damping Preset">None</setting>
+        </group>
+    </game>
+    <game id="automobilista-2" name="Automobilista 2" source="https://www.briankoponen.com/automobilista-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate the wheel and pedals in the game so Soft Lock uses the correct angle.</note>
+        <group name="Options → Controls → Control Scheme">
+            <setting name="Type">Wheel</setting>
+            <setting name="Make">Thrustmaster</setting>
+            <setting name="Model">TX / T300</setting>
+            <setting name="Pedal Type">Separate</setting>
+        </group>
+        <group name="Options → Controls → Configuration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Throttle Deadzone">0</setting>
+            <setting name="Throttle Sensitivity">50</setting>
+            <setting name="Brake Deadzone">0</setting>
+            <setting name="Brake Sensitivity">35</setting>
+            <setting name="Clutch Deadzone">7</setting>
+            <setting name="Clutch Sensitivity">50</setting>
+        </group>
+        <group name="Options → Controls → Force Feedback">
+            <setting name="Type">Default+</setting>
+            <setting name="Gain">70</setting>
+            <setting name="Low Force Boost">15</setting>
+            <setting name="FX">60</setting>
+            <setting name="Damping">0</setting>
+        </group>
+    </game>
+    <game id="beamng-drive" name="BeamNG.drive" source="https://www.briankoponen.com/beamng-drive-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Vibration / Force Feedback">
+            <setting name="Filter">Wheel (direct)</setting>
+            <setting name="1:1 Steering Angle">1080°</setting>
+            <setting name="1:1 Behaviour">Faster If Needed</setting>
+            <setting name="Inverted Axis">Unchecked</setting>
+            <setting name="Linearity">1</setting>
+            <setting name="Deadzone (rest)">0</setting>
+            <setting name="Deadzone (end)">0</setting>
+        </group>
+        <group name="Force Feedback Configuration">
+            <setting name="Feedback Enabled">Checked</setting>
+            <setting name="Feedback Type">Steering Wheel Force Feedback</setting>
+            <setting name="Inverted">Unchecked</setting>
+            <setting name="Smoothing">10</setting>
+            <setting name="Strength">250 default, 180-400 based on car</setting>
+            <setting name="Steering Lock Strength">100%</setting>
+            <setting name="Side Acceleration Strength">0% normally, 10% on track</setting>
+            <setting name="Reduce Strength While Parked">Checked</setting>
+            <setting name="Update Rate Limit">Automatic</setting>
+            <setting name="Update Type">Fast</setting>
+            <setting name="Use Response Correction Curve">Unchecked</setting>
+        </group>
+    </game>
+    <game id="carx-drift-racing-online" name="CarX Drift Racing Online" source="https://www.briankoponen.com/carx-drift-racing-online-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Controls → Advanced Settings">
+            <setting name="Gearbox Type">Manual</setting>
+            <setting name="Clutch">Automatic (personal preference)</setting>
+            <setting name="Ignition Type">Simplified (personal preference)</setting>
+            <setting name="Game Controller Settings">Steering Wheel</setting>
+            <setting name="Steering Wheel Angle">540°</setting>
+            <setting name="Wheel Force Feedback">0.70</setting>
+            <setting name="Auto-centering Force at Standstill">0.0</setting>
+            <setting name="Wheel as Controller">Off</setting>
+            <setting name="Preset">Custom</setting>
+            <setting name="Prediction">0.0</setting>
+            <setting name="Stabilization">0.0</setting>
+            <setting name="Smoothing">1</setting>
+            <setting name="Acceleration">0.0</setting>
+            <setting name="Inertia">0.5</setting>
+            <setting name="Post-processing Feedback">Off</setting>
+            <setting name="Steering Deadzone">0.0</setting>
+            <setting name="Steering Linearity">1.0</setting>
+        </group>
+    </game>
+    <game id="carx-street" name="CarX Street" source="https://www.briankoponen.com/carx-street-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Settings → Game">
+            <setting name="Show Wheel">Yes</setting>
+            <setting name="Wheel Angle (visual)">540°</setting>
+        </group>
+        <group name="Settings → Controls">
+            <setting name="Gearbox Type">Manual</setting>
+            <setting name="Clutch Mode">Auto (personal preference)</setting>
+            <setting name="Axis Visuals Controls">Off</setting>
+            <setting name="Force Feedback">0.65</setting>
+        </group>
+    </game>
+    <game id="city-car-driving" name="City Car Driving" source="https://www.briankoponen.com/city-car-driving-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="70" />
+        <group name="Settings → Controls → Basic Settings">
+            <setting name="Control Unit">Steering Wheel</setting>
+            <setting name="Set of Settings">Thrustmaster T150</setting>
+        </group>
+        <group name="Settings → Controls → Advanced Settings → Vehicle Control">
+            <setting name="Accelerator Linearity">~30%</setting>
+            <setting name="Brake Linearity">~30%</setting>
+            <setting name="Left">axis:x: -</setting>
+            <setting name="Right">axis:x: +</setting>
+            <setting name="Sensitivity">0</setting>
+            <setting name="Dead zone">0</setting>
+            <setting name="Linearity">0</setting>
+        </group>
+        <group name="Settings → Controls → Advanced Settings → Feedback">
+            <setting name="Switched On">Checked</setting>
+            <setting name="Force Feedback Scale">~85%</setting>
+        </group>
+    </game>
+    <game id="city-car-driving-2" name="City Car Driving 2.0" source="https://www.briankoponen.com/city-car-driving-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Controls → Force Feedback → General Settings">
+            <setting name="Force Feedback">On</setting>
+            <setting name="Overall Force">100%</setting>
+        </group>
+        <group name="Controls → Force Feedback → Device Settings">
+            <setting name="Torque">96%</setting>
+            <setting name="Friction Force">91%</setting>
+            <setting name="Damper Stiffness">100%</setting>
+            <setting name="Simplified Friction">Off</setting>
+        </group>
+        <group name="Controls → Force Feedback → Advanced Settings">
+            <setting name="Spring Simulation Method">Constant Force</setting>
+        </group>
+        <group name="Controls → Force Feedback → Constant Force">
+            <setting name="Minimum">0%</setting>
+            <setting name="Maximum">100%</setting>
+            <setting name="Fade End">0%</setting>
+            <setting name="Fade Start">0%</setting>
+        </group>
+        <group name="Controls → Force Feedback → Friction Force">
+            <setting name="Minimum">20%</setting>
+            <setting name="Maximum">100%</setting>
+        </group>
+        <group name="Controls → Force Feedback → Friction Stiffness">
+            <setting name="Minimum">50%</setting>
+            <setting name="Maximum">100%</setting>
+            <setting name="Friction Exponent">20%</setting>
+        </group>
+        <group name="Controls → Force Feedback → Damper Force">
+            <setting name="Minimum">27%</setting>
+            <setting name="Maximum">100%</setting>
+        </group>
+        <group name="Controls → Force Feedback → Damper Resistance">
+            <setting name="Minimum">10%</setting>
+            <setting name="Maximum">100%</setting>
+            <setting name="Speed Influence">10%</setting>
+        </group>
+    </game>
+    <game id="dakar-18" name="Dakar 18" source="https://www.briankoponen.com/dakar-18-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Options → Gameplay">
+            <setting name="Transmission">Manual Sequential or H-Pattern</setting>
+            <setting name="Wheel Visibility">Complete / Invisible</setting>
+        </group>
+        <group name="Options → Devices → Thrustmaster TX / T300">
+            <setting name="Device Type">Steering Wheel</setting>
+            <setting name="Presets">Thrustmaster TX / T300</setting>
+        </group>
+        <group name="Options → Controls">
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Steering Linearity">0</setting>
+        </group>
+        <group name="Options → Controls → Feedback Options">
+            <setting name="Feedback">On</setting>
+            <setting name="Feedback Strength">80</setting>
+        </group>
+    </game>
+    <game id="dakar-desert-rally" name="Dakar Desert Rally" source="https://www.briankoponen.com/dakar-desert-rally-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate under Options → Controls → Device Configuration → Device Calibration.</note>
+        <group name="Options → Controls → Device Configuration → Input Settings">
+            <setting name="Maximum Wheel Rotation">540°</setting>
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Steering Linearity">0.00</setting>
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+        </group>
+        <group name="Options → Controls → Device Configuration → Feedback Options">
+            <setting name="FFB Strength">95</setting>
+            <setting name="Collision">100</setting>
+            <setting name="Counter Steering">73</setting>
+            <setting name="Surface">60</setting>
+            <setting name="Surface Damping">60</setting>
+            <setting name="Suspension">100</setting>
+            <setting name="Wheel Centering Force">90</setting>
+            <setting name="Tire Slip">50</setting>
+        </group>
+    </game>
+    <game id="dirt-3" name="DiRT 3" source="https://www.briankoponen.com/dirt-3-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <note>The full guide has device action maps for wheel detection and bindings.</note>
+        <group name="Options → Controls → Advanced Wheel Settings">
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Throttle Saturation">100%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Brake Saturation">100%</setting>
+        </group>
+        <group name="Options → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">On</setting>
+            <setting name="Vibration Strength">60%</setting>
+            <setting name="Wheel Strength">100%</setting>
+            <setting name="Wheel Weight">0%</setting>
+        </group>
+    </game>
+    <game id="dirt-4" name="DiRT 4" source="https://www.briankoponen.com/dirt-4-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate the wheel in Device Management before enabling Soft Lock.</note>
+        <group name="Options &amp; Extras → Input → Device Management → Thrustmaster TX / T300 → Advanced Input Settings">
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Saturation">100</setting>
+            <setting name="Soft Lock">On</setting>
+        </group>
+        <group name="Options &amp; Extras → Input → Device Management → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">On</setting>
+            <setting name="Self Aligning Torque">62</setting>
+            <setting name="Wheel Friction">0</setting>
+            <setting name="Tire Friction">0</setting>
+            <setting name="Suspension">150</setting>
+            <setting name="Tire Slip">0</setting>
+            <setting name="Collision">120</setting>
+            <setting name="Soft Lock">150</setting>
+            <setting name="Steering Centre Force">100</setting>
+            <setting name="Steering Centre Force Enabled">On</setting>
+        </group>
+    </game>
+    <game id="dirt-5" name="DIRT 5" source="https://www.briankoponen.com/dirt-5-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Settings → Input Settings → Thrustmaster TX / T300 → Advanced Settings">
+            <setting name="Steering Linearity">100%</setting>
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Throttle Saturation">100%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Brake Saturation">100%</setting>
+        </group>
+        <group name="Settings → Input Settings → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Force Feedback">100%</setting>
+            <setting name="ABS Feedback">40%</setting>
+            <setting name="Self Aligned Torque">100%</setting>
+            <setting name="Collision">100%</setting>
+            <setting name="Landing Feedback">100%</setting>
+            <setting name="Surface Feedback">20%</setting>
+            <setting name="Tyre Slip">0%</setting>
+        </group>
+    </game>
+    <game id="dirt-rally" name="DiRT Rally" source="https://www.briankoponen.com/dirt-rally-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate the wheel in-game for the per-car steering range.</note>
+        <group name="Options &amp; Extras → Controls → Advanced Wheel Settings">
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Linearity">-4 - 0</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Throttle Saturation">100%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Brake Saturation">100%</setting>
+            <setting name="Soft Lock">On</setting>
+            <setting name="Center Steering">On</setting>
+        </group>
+        <group name="Options &amp; Extras → Controls → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">On</setting>
+            <setting name="Self Aligning Torque">60%</setting>
+            <setting name="Wheel Friction">0%</setting>
+            <setting name="Tire Friction">70%</setting>
+            <setting name="Suspension">110%</setting>
+            <setting name="Tire Slip">0% / 100%</setting>
+            <setting name="Collision">100%</setting>
+            <setting name="Soft Lock">150%</setting>
+            <setting name="Steering Center Force">100%</setting>
+        </group>
+    </game>
+    <game id="dirt-rally-20" name="DiRT Rally 2.0" source="https://www.briankoponen.com/dirt-rally-20-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Select the wheel in Connected Devices and calibrate it through Device Options.</note>
+        <group name="Options &amp; Extras → Input → Connected Devices → Thrustmaster TX / T300 → Advanced Settings">
+            <setting name="Steering Linearity">-4 - 0</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Saturation">100</setting>
+            <setting name="Soft Lock">On</setting>
+        </group>
+        <group name="Options &amp; Extras → Input → Connected Devices → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">On</setting>
+            <setting name="Self Aligning Torque">85</setting>
+            <setting name="Wheel Friction">0</setting>
+            <setting name="Tire Friction">70</setting>
+            <setting name="Suspension">105</setting>
+            <setting name="Collision">100</setting>
+            <setting name="Soft Lock">150</setting>
+            <setting name="Steering Centre Force Enabled">On</setting>
+            <setting name="Steering Centre Force">100</setting>
+        </group>
+    </game>
+    <game id="ea-sports-wrc" name="EA Sports WRC" source="https://www.briankoponen.com/ea-sports-wrc-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate the wheel before using Soft Lock.</note>
+        <group name="Options &amp; Extras → Control → Thrustmaster TX / T300 → Advanced">
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Soft Lock">On</setting>
+        </group>
+        <group name="Options &amp; Extras → Control → Thrustmaster TX / T300 → Vibration">
+            <setting name="Vibration and Feedback">On</setting>
+            <setting name="Self Aligning Torque">85</setting>
+            <setting name="Wheel Friction">0</setting>
+            <setting name="Tire Friction">30</setting>
+            <setting name="Suspension">115</setting>
+            <setting name="Tire Slip">0 / 40</setting>
+            <setting name="Engine">90</setting>
+            <setting name="Collision">100</setting>
+            <setting name="Soft Lock">150</setting>
+            <setting name="Steering Centre Force">On</setting>
+            <setting name="Steering Centre Force Scale">100</setting>
+        </group>
+    </game>
+    <game id="euro-truck-simulator-2" name="Euro Truck Simulator 2" source="https://www.briankoponen.com/euro-truck-simulator-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Gameplay → Truck Physics">
+            <setting name="Uneven Surface Simulation">75%</setting>
+        </group>
+        <group name="Options → Controls → Controller">
+            <setting name="Controller Subtype">Wheel</setting>
+            <setting name="Steering Sensitivity">0.40</setting>
+            <setting name="Steering Non-linearity">0.00</setting>
+            <setting name="Steering Animation Range">1080°</setting>
+        </group>
+        <group name="Options → Controls → Controller Feedback">
+            <setting name="Force Feedback">Checked</setting>
+            <setting name="Overall Gain">200%</setting>
+            <setting name="Centering at High Speed">100%</setting>
+            <setting name="Centering at Low Speed">65%</setting>
+            <setting name="Internal Friction">50%</setting>
+            <setting name="Engine Resonance">7%</setting>
+            <setting name="Terrain Surface">20%</setting>
+            <setting name="Bumps">100%</setting>
+            <setting name="Collisions">100%</setting>
+            <setting name="Gearbox Grind">32%</setting>
+            <setting name="Understeer Slip">50%</setting>
+            <setting name="Assisted Steering">60%</setting>
+        </group>
+    </game>
+    <game id="expeditions" name="Expeditions" source="https://www.briankoponen.com/expeditions-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Settings → Game">
+            <setting name="Steering Mode">Steering Wheel</setting>
+        </group>
+        <group name="Settings → Wheel">
+            <setting name="Steering Wheel Type">Thrustmaster</setting>
+            <setting name="Wheel Presets">TX / T300</setting>
+            <setting name="Wheel Sensitivity">1.00</setting>
+            <setting name="Force Feedback">0.80</setting>
+            <setting name="Tilt Gain">0.30</setting>
+            <setting name="Friction Base Level">0.40</setting>
+            <setting name="Friction Gain">1.00</setting>
+            <setting name="Spring Gain">0.30</setting>
+            <setting name="Collision Gain">1.00</setting>
+            <setting name="Vibrotactile Force Gain">0.00</setting>
+        </group>
+    </game>
+    <game id="f1-2012" name="F1 2012" source="https://www.briankoponen.com/f1-2012-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <note>The full guide has device action maps for wheel detection and bindings.</note>
+        <group name="Options → Driving Controls">
+            <setting name="Control Profile">Custom</setting>
+            <setting name="Override Input Device Type">Steering Wheel</setting>
+        </group>
+        <group name="Options → Driving Controls → Advanced Wheel Settings">
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">0%</setting>
+            <setting name="Steering Linearity">0%</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Throttle Saturation">0%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Brake Saturation">0%</setting>
+        </group>
+        <group name="Options → Driving Controls → Force Feedback Options">
+            <setting name="Feedback">On</setting>
+            <setting name="Environmental Effects">50%</setting>
+            <setting name="Feedback Strength">90%</setting>
+            <setting name="Wheel Weight">0%</setting>
+        </group>
+    </game>
+    <game id="f1-2015" name="F1 2015" source="https://www.briankoponen.com/f1-2015-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Settings → Customise Controls → Advanced Wheel Settings">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">10</setting>
+            <setting name="Steering Saturation">0</setting>
+            <setting name="Throttle Deadzone">0</setting>
+            <setting name="Throttle Linearity">0</setting>
+            <setting name="Brake Deadzone">0</setting>
+            <setting name="Brake Linearity">0</setting>
+        </group>
+        <group name="Settings → Customise Controls → Force Feedback Options">
+            <setting name="Force Feedback">On</setting>
+            <setting name="Feedback Strength">90</setting>
+            <setting name="Environmental Feedback">95</setting>
+            <setting name="Wheel Weight">80</setting>
+        </group>
+    </game>
+    <game id="f1-2018" name="F1 2018" source="https://www.briankoponen.com/f1-2018-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Control &amp; Calibration Schemes → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Control &amp; Calibration Schemes → Thrustmaster TX / T300 → Vibration &amp; Force Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">75</setting>
+            <setting name="On Track Effects">20</setting>
+            <setting name="Rumblestrip Effects">65</setting>
+            <setting name="Off Track Effects">45</setting>
+            <setting name="Wheel Damper">5</setting>
+            <setting name="Understeer Enhance">Off</setting>
+        </group>
+    </game>
+    <game id="f1-2019" name="F1 2019" source="https://www.briankoponen.com/f1-2019-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Force Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">75</setting>
+            <setting name="On Track Effects">25</setting>
+            <setting name="Rumblestrip Effects">70</setting>
+            <setting name="Off Track Effects">60</setting>
+            <setting name="Wheel Damper">10</setting>
+            <setting name="Understeer Enhance">Off</setting>
+        </group>
+    </game>
+    <game id="f1-2020" name="F1 2020" source="https://www.briankoponen.com/f1-2020-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Force Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">70</setting>
+            <setting name="On Track Effects">22</setting>
+            <setting name="Rumblestrip Effects">50</setting>
+            <setting name="Off Track Effects">67</setting>
+            <setting name="Wheel Damper">10</setting>
+            <setting name="Understeer Enhance">Off</setting>
+        </group>
+    </game>
+    <game id="f1-2021" name="F1 2021" source="https://www.briankoponen.com/f1-2021-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Force Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">75</setting>
+            <setting name="On Track Effects">35</setting>
+            <setting name="Rumblestrip Effects">57</setting>
+            <setting name="Off Track Effects">20</setting>
+            <setting name="Wheel Damper">10</setting>
+            <setting name="Understeer Enhance">Off</setting>
+        </group>
+    </game>
+    <game id="f1-22" name="F1 22" source="https://www.briankoponen.com/f1-22-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">0-10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Game Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Force Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">85 (F1) / 65 (Supercars)</setting>
+            <setting name="On Track Effects">45 (F1) / 35 (Supercars)</setting>
+            <setting name="Rumblestrip Effects">45</setting>
+            <setting name="Off Track Effects">80</setting>
+            <setting name="Wheel Damper">5</setting>
+            <setting name="Understeer Enhance">On</setting>
+            <setting name="Maximum Wheel Rotation (F1 &amp; F2)">360°</setting>
+            <setting name="Maximum Wheel Rotation (Supercars)">720°</setting>
+        </group>
+    </game>
+    <game id="f1-23" name="F1 23" source="https://www.briankoponen.com/f1-23-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Rate">100%</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">0-10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Options → Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Force Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">60 (F1) / 50 (Supercars)</setting>
+            <setting name="On Track Effects">60 (F1) / 50 (Supercars)</setting>
+            <setting name="Rumble Strip Effects">50</setting>
+            <setting name="Off Track Effects">60</setting>
+            <setting name="Wheel Damper">1</setting>
+            <setting name="Maximum Wheel Rotation (F1 &amp; F2)">360°</setting>
+            <setting name="Maximum Wheel Rotation (Supercars)">720°</setting>
+        </group>
+    </game>
+    <game id="f1-24" name="F1 24" source="https://www.briankoponen.com/f1-24-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Rate">100%</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">0-10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">85</setting>
+            <setting name="On Track Effects">100</setting>
+            <setting name="Rumble Strip Effects">100</setting>
+            <setting name="Off Track Effects">100</setting>
+            <setting name="Pit Stop Effects">50</setting>
+            <setting name="Wheel Damper">10</setting>
+            <setting name="Maximum Wheel Rotation">360°</setting>
+        </group>
+    </game>
+    <game id="f1-25" name="F1 25" source="https://www.briankoponen.com/f1-25-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Calibration">
+            <setting name="Steering Rate">100%</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Linearity">0-10</setting>
+            <setting name="Steering Saturation">0</setting>
+        </group>
+        <group name="Settings → Controls, Vibration &amp; Force Feedback → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Force Feedback">On</setting>
+            <setting name="Vibration &amp; Force Feedback Strength">100</setting>
+            <setting name="On Track Effects">50</setting>
+            <setting name="Rumble Strip Effects">55</setting>
+            <setting name="Off Track Effects">55</setting>
+            <setting name="Pit Stop Effects">50</setting>
+            <setting name="Wheel Damper">15</setting>
+            <setting name="Maximum Wheel Rotation">360°</setting>
+        </group>
+    </game>
+    <game id="farming-simulator-22" name="Farming Simulator 22" source="https://www.briankoponen.com/farming-simulator-22-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → General Settings → Input Controls">
+            <setting name="Gamepads / Steering Wheels">On</setting>
+            <setting name="Force Feedback">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 1 (RX)">
+            <setting name="Deadzone">0%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 11 (ACC)">
+            <setting name="Deadzone">0%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 12 (BRK)">
+            <setting name="Deadzone">0%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+    </game>
+    <game id="farming-simulator-25" name="Farming Simulator 25" source="https://www.briankoponen.com/farming-simulator-25-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → General Settings → Input Controls">
+            <setting name="Gamepads / Steering Wheels">On</setting>
+            <setting name="Force Feedback">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 1 (RX)">
+            <setting name="Deadzone">0%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 11 (ACC)">
+            <setting name="Deadzone">0%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 12 (BRK)">
+            <setting name="Deadzone">0%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+        <group name="Options → Devices (3 Sliders Icon) → Axis 13 (CLT)">
+            <setting name="Deadzone">30%</setting>
+            <setting name="Sensitivity">100%</setting>
+        </group>
+    </game>
+    <game id="forza-horizon-4" name="Forza Horizon 4" source="https://www.briankoponen.com/forza-horizon-4-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Settings → Control Settings → Wheel → Advanced">
+            <setting name="Vibration">On</setting>
+            <setting name="Steering Axis Deadzone Inside">0</setting>
+            <setting name="Steering Axis Deadzone Outside">100</setting>
+            <setting name="Steering Linearity">50</setting>
+            <setting name="Vibration Scale">0</setting>
+            <setting name="Force Feedback Scale">60</setting>
+            <setting name="Center Spring Scale">100</setting>
+            <setting name="Wheel Damper Scale">0</setting>
+            <setting name="Force Feedback Understeer">25</setting>
+            <setting name="Force Feedback Minimum Force">40</setting>
+        </group>
+        <group name="Settings → Difficulty Settings">
+            <setting name="Braking">ABS On</setting>
+            <setting name="Steering">Simulation</setting>
+            <setting name="Traction Control">Off</setting>
+            <setting name="Stability Control">Off</setting>
+        </group>
+    </game>
+    <game id="forza-horizon-5" name="Forza Horizon 5" source="https://www.briankoponen.com/forza-horizon-5-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Settings → Difficulty">
+            <setting name="Steering">Simulation</setting>
+            <setting name="Traction Control">Off</setting>
+            <setting name="Stability Control">Off</setting>
+        </group>
+        <group name="Settings → Advanced Controls">
+            <setting name="Vibration">On</setting>
+            <setting name="Invert Force Feedback">Off</setting>
+            <setting name="Steering Axis Deadzone Inside">0</setting>
+            <setting name="Steering Axis Deadzone Outside">100</setting>
+            <setting name="Steering Linearity">50</setting>
+            <setting name="Vibration Scale">0.5</setting>
+            <setting name="Force Feedback Scale">1.5</setting>
+            <setting name="Center Spring Scale">0.0</setting>
+            <setting name="Wheel Damper Scale">0.0</setting>
+            <setting name="Mechanical Trail Scale">1.0</setting>
+            <setting name="Force Feedback Minimum Force">1.0</setting>
+            <setting name="Force Feedback Load Sensitivity">0.5</setting>
+            <setting name="Road Feel Scale">1.5</setting>
+            <setting name="Off-Road Feel Scale">1.0</setting>
+            <setting name="Steering Sensitivity">0.5</setting>
+        </group>
+    </game>
+    <game id="forza-horizon-6" name="Forza Horizon 6" source="https://www.briankoponen.com/forza-horizon-6-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Settings → Difficulty">
+            <setting name="Steering">Simulation</setting>
+            <setting name="Traction Control">Off</setting>
+            <setting name="Stability Control">Off</setting>
+        </group>
+        <group name="Settings → Advanced Controls">
+            <setting name="Vibration">On</setting>
+            <setting name="Invert Force Feedback">Off</setting>
+            <setting name="Steering Axis Deadzone Inside">0</setting>
+            <setting name="Steering Axis Deadzone Outside">100</setting>
+            <setting name="Steering Linearity">50</setting>
+            <setting name="Vibration Scale">0.5</setting>
+            <setting name="Force Feedback Scale">1.5</setting>
+            <setting name="Center Spring Scale">0.0</setting>
+            <setting name="Wheel Damper Scale">0.0</setting>
+            <setting name="Mechanical Trail Scale">1.0</setting>
+            <setting name="Force Feedback Minimum Force">1.1</setting>
+            <setting name="Force Feedback Load Sensitivity">0.5</setting>
+            <setting name="Road Feel Scale">1.5</setting>
+            <setting name="Off-Road Feel Scale">1.0</setting>
+            <setting name="Steering Sensitivity">0.5</setting>
+        </group>
+    </game>
+    <game id="forza-motorsport" name="Forza Motorsport" source="https://www.briankoponen.com/forza-motorsport-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Driving Assists">
+            <setting name="Steering">Simulation</setting>
+        </group>
+        <group name="Settings → Advanced Input">
+            <setting name="Steering Axis Deadzone Inside">0</setting>
+            <setting name="Steering Axis Deadzone Outside">100</setting>
+            <setting name="Steering Axis Invert">Off</setting>
+            <setting name="Invert Force Feedback">Off</setting>
+            <setting name="Vibration Scale">20</setting>
+            <setting name="Force Feedback Scale">100</setting>
+            <setting name="Self Steering Alignment">100</setting>
+            <setting name="Mechanical Trail Scale">80</setting>
+            <setting name="Pneumatic Trail Scale">110</setting>
+            <setting name="Road Feel Scale">120</setting>
+            <setting name="Load Sensitivity">60</setting>
+            <setting name="Wheel Damper Scale">100</setting>
+            <setting name="Center Spring Scale">0</setting>
+            <setting name="Dynamic Damper Behavior">100</setting>
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Steering Linearity">50</setting>
+            <setting name="Use Gamepad Steering Filters">Off</setting>
+        </group>
+    </game>
+    <game id="forza-motorsport-7" name="Forza Motorsport 7" source="https://www.briankoponen.com/forza-motorsport-7-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controller → Advanced">
+            <setting name="Steering Axis Deadzone Inside">0</setting>
+            <setting name="Steering Axis Deadzone Outside">100</setting>
+            <setting name="Vibration Scale">0</setting>
+            <setting name="Force Feedback Scale">100</setting>
+            <setting name="Aligning Torque Scale">165</setting>
+            <setting name="Mechanical Trail Scale">80</setting>
+            <setting name="Pneumatic Trail Scale">125</setting>
+            <setting name="Road Feel Scale">100</setting>
+            <setting name="Load Sensitivity">80</setting>
+            <setting name="Wheel Damper Scale">0</setting>
+            <setting name="Center Spring Scale">50</setting>
+            <setting name="Dynamic Damper Behavior">50</setting>
+            <setting name="Steering Sensitivity">100</setting>
+            <setting name="Steering Linearity">50</setting>
+            <setting name="Invert Force Feedback">Off</setting>
+            <setting name="Use Gamepad Steering Filters">Off</setting>
+        </group>
+        <group name="Setup → Tuning &amp; Upgrades → Steering Wheel Tuning (1080° wheel range)">
+            <setting name="240°">22%</setting>
+            <setting name="360°">33%</setting>
+            <setting name="540°">50%</setting>
+            <setting name="600°">55%</setting>
+            <setting name="720°">66%</setting>
+            <setting name="800°">74%</setting>
+        </group>
+        <group name="Assists">
+            <setting name="Steering">Simulation</setting>
+        </group>
+    </game>
+    <game id="gravel" name="Gravel" source="https://www.briankoponen.com/gravel-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate under Game Options → Controller → Wheel Settings → Steering Wheel Calibration.</note>
+        <group name="Game Options → Controller → Wheel Settings">
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Force Feedback Intensity">75</setting>
+            <setting name="Vibration Intensity">70</setting>
+            <setting name="Throttle Linearity">0</setting>
+            <setting name="Throttle Deadzone">0</setting>
+            <setting name="Brake Linearity">0</setting>
+            <setting name="Brake Deadzone">0</setting>
+            <setting name="Steering Angle Settings">Automatic</setting>
+        </group>
+        <group name="Race Options">
+            <setting name="Braking Help">Off</setting>
+            <setting name="Auto Brakes">Off</setting>
+            <setting name="TCS">Off</setting>
+            <setting name="Stability Help">Off</setting>
+        </group>
+    </game>
+    <game id="grid-2019" name="GRID (2019)" source="https://www.briankoponen.com/grid-2019-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate under Options → Controls → Thrustmaster TX / T300 → Calibrate Device.</note>
+        <group name="Options → Gameplay → Difficulty">
+            <setting name="ABS">0</setting>
+            <setting name="Traction Control">0</setting>
+            <setting name="Stability Control">0</setting>
+        </group>
+        <group name="Options → Controls → Thrustmaster TX / T300 → Advanced Input">
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Soft Lock">Enabled</setting>
+        </group>
+        <group name="Options → Controls → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">Enabled</setting>
+            <setting name="Self Aligning Torque">70</setting>
+            <setting name="Wheel Friction">0</setting>
+            <setting name="Tyre Friction">50</setting>
+            <setting name="Suspension">125</setting>
+            <setting name="Collision">100</setting>
+            <setting name="Soft Lock Scale">150</setting>
+            <setting name="Centre Force Scale">Enabled</setting>
+            <setting name="Centre Force">100</setting>
+        </group>
+    </game>
+    <game id="grid-2" name="GRID 2" source="https://www.briankoponen.com/grid-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="180" gain="75" spring="100" damper="100" />
+        <note>The full guide has device action maps for wheel detection and bindings.</note>
+        <group name="Options &amp; Extras → Options → Controls → Advanced Wheel Settings">
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Throttle Saturation">100%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Brake Saturation">100%</setting>
+        </group>
+        <group name="Options &amp; Extras → Options → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">On</setting>
+            <setting name="Vibration Strength">100%</setting>
+            <setting name="Wheel Strength">90%</setting>
+            <setting name="Wheel Weight">20%</setting>
+        </group>
+    </game>
+    <game id="grid-autosport" name="GRID Autosport" source="https://www.briankoponen.com/grid-autosport-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <note>Rotation options in the guide are 540° / 360° (Open Wheel).</note>
+        <group name="Options &amp; Extras → Options → Controls → Advanced Options">
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Throttle Saturation">100%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Brake Saturation">100%</setting>
+        </group>
+        <group name="Options &amp; Extras → Options → Vibration">
+            <setting name="Vibration">On</setting>
+            <setting name="Vibration Strength">50%</setting>
+            <setting name="Wheel Strength">90%</setting>
+            <setting name="Wheel Weight">10%</setting>
+        </group>
+    </game>
+    <game id="grid-legends" name="GRID Legends" source="https://www.briankoponen.com/grid-legends-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate under Options → Controls → Thrustmaster TX / T300 → Calibrate Device.</note>
+        <group name="Options → Gameplay → Difficulty">
+            <setting name="ABS">0</setting>
+            <setting name="Traction Control">0</setting>
+            <setting name="Stability Control">0</setting>
+            <setting name="Drift Mode - Counter Steer Assist">Off</setting>
+        </group>
+        <group name="Options → Controls → Thrustmaster TX / T300 → Advanced Input">
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Soft Lock">Enabled</setting>
+        </group>
+        <group name="Options → Controls → Thrustmaster TX / T300 → Vibration &amp; Feedback">
+            <setting name="Vibration &amp; Feedback">Enabled</setting>
+            <setting name="Self Aligning Torque">90</setting>
+            <setting name="Wheel Friction">0</setting>
+            <setting name="Tyre Friction">50</setting>
+            <setting name="Suspension">125</setting>
+            <setting name="Collision">100</setting>
+            <setting name="Soft Lock Scale">150</setting>
+            <setting name="Centre Force Scale">Enabled</setting>
+            <setting name="Centre Force">100</setting>
+        </group>
+    </game>
+    <game id="gtr2" name="GTR 2" source="https://www.briankoponen.com/gtr2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <note>Rotation options in the guide are 240° - 540°.</note>
+        <group name="Controls → Advanced">
+            <setting name="Speed Sensitive Steering">0%</setting>
+            <setting name="Steering Sensitivity">50%</setting>
+            <setting name="Steering Deadzone">0%</setting>
+        </group>
+        <group name="Controls → Force">
+            <setting name="Force Feedback Effects">Medium</setting>
+            <setting name="Force Feedback Strength">90%</setting>
+            <setting name="Reverse Effects">Disabled</setting>
+        </group>
+    </game>
+    <game id="iracing" name="iRacing" source="https://www.briankoponen.com/iracing-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="iRacing Settings">
+            <setting name="Enable Force Feedback">Checked</setting>
+            <setting name="Use Linear Mode">Checked</setting>
+            <setting name="Reduce Force When Parked">Checked</setting>
+            <setting name="Max Force">Auto</setting>
+            <setting name="Wheel Force">1 Nm</setting>
+            <setting name="Intensity">50%</setting>
+            <setting name="Smoothing">0%</setting>
+            <setting name="Damping">0%</setting>
+            <setting name="Min Force">3%</setting>
+        </group>
+        <group name="vJoy Installation">
+            <setting name="Axes">X only</setting>
+            <setting name="Number of Buttons">8</setting>
+            <setting name="POV Hat Switch">Continuous</setting>
+            <setting name="POVs">0</setting>
+            <setting name="Force Feedback">All Checked</setting>
+            <setting name="Enable vJoy">Checked (for iRacing only)</setting>
+        </group>
+        <group name="irFFB Settings">
+            <setting name="FFB Device">Your Wheel</setting>
+            <setting name="FFB Type">60 Hz direct filtered 360</setting>
+            <setting name="Min Force">3</setting>
+            <setting name="Max Force">Set until minimal clipping</setting>
+            <setting name="Damping">0</setting>
+            <setting name="Suspension Bumps">60</setting>
+            <setting name="Understeer">50 (varies)</setting>
+            <setting name="Understeer Offset">0</setting>
+            <setting name="SoP Effect">50 (varies)</setting>
+            <setting name="SoP Offset">0</setting>
+            <setting name="Use 360Hz telemetry for suspension effect in direct modes?">Checked</setting>
+            <setting name="Use car specific settings">Checked</setting>
+            <setting name="Reduce force when parked">Checked</setting>
+        </group>
+    </game>
+    <game id="kartkraft" name="KartKraft" source="https://www.briankoponen.com/kartkraft-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Input Bindings">
+            <setting name="Force Feedback Gain">92%</setting>
+            <setting name="Force Feedback Filtering">0%</setting>
+            <setting name="Minimum Force">5%</setting>
+            <setting name="Force Feedback Deadzone">0%</setting>
+            <setting name="Force Feedback Invert">Off</setting>
+        </group>
+    </game>
+    <game id="le-mans-ultimate" name="Le Mans Ultimate" source="https://www.briankoponen.com/le-mans-ultimate-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Controls → Wheel &amp; Pedals → Calibrate">
+            <setting name="Use Steering Wheel Range From Vehicle">On</setting>
+            <setting name="Use Steering Wheel Maximum Rotation from Driver">On</setting>
+        </group>
+        <group name="Settings → Controls → Wheel &amp; Pedals → Force Feedback">
+            <setting name="Force Feedback Effects">On</setting>
+            <setting name="Invert Force Feedback">On</setting>
+            <setting name="Force Feedback Strength">100%</setting>
+            <setting name="Force Feedback Smoothing">5+</setting>
+            <setting name="Minimum Steering Torque">0%</setting>
+            <setting name="Additional Force Feedback Effects">95%</setting>
+            <setting name="Engine Force Feedback Effects">0%</setting>
+            <setting name="Collision Strength">150%</setting>
+            <setting name="Steering Torque Sensitivity">100%</setting>
+            <setting name="Use Vendor Specific Force Feedback">On</setting>
+            <setting name="Use Constant Steering Force Effect">Off</setting>
+        </group>
+    </game>
+    <game id="nascar-15-victory-edition" name="NASCAR '15 Victory Edition" source="https://www.briankoponen.com/nascar-15-victory-edition-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Advanced Settings">
+            <setting name="Force Feedback">70%</setting>
+            <setting name="Road Feedback Strength">100%</setting>
+            <setting name="Vibration">100%</setting>
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Sensitivity">10%</setting>
+            <setting name="Steering Linearity">50%</setting>
+        </group>
+    </game>
+    <game id="nascar-25" name="NASCAR 25" source="https://www.briankoponen.com/nascar-25-thrustmaster-tx-t300-settings/">
+        <wheel rotation="270" gain="75" spring="100" damper="100" />
+        <group name="Settings → Gameplay">
+            <setting name="Transmission">Manual</setting>
+            <setting name="Brake Smoothing">Off</setting>
+        </group>
+        <group name="Settings → Driving → Driving Aids">
+            <setting name="Preset">Expert</setting>
+        </group>
+        <group name="Settings → Adv. Controls">
+            <setting name="Car Handling Config">Custom</setting>
+        </group>
+        <group name="Settings → Adv. Controls → Steering">
+            <setting name="Non Linear">0</setting>
+            <setting name="Dead Zone">0</setting>
+            <setting name="Overshoot">0</setting>
+            <setting name="Speed Sensitive Range">0</setting>
+            <setting name="Speed Sensitive Non Linear">0</setting>
+            <setting name="Reduce Dampening">100</setting>
+        </group>
+        <group name="Settings → Controls → Wheel">
+            <setting name="Rotation">270°</setting>
+            <setting name="Steering Range">60</setting>
+            <setting name="Force Feedback">100</setting>
+            <setting name="FF Leveling">0-10</setting>
+            <setting name="FF Overdrive">2-6</setting>
+            <setting name="FF Impact Boost">100</setting>
+            <setting name="Centering Spring">Off</setting>
+        </group>
+    </game>
+    <game id="nascar-26" name="NASCAR 26" source="https://www.briankoponen.com/nascar-26-thrustmaster-tx-t300-settings/">
+        <wheel rotation="270" gain="75" spring="100" damper="100" />
+        <group name="Settings → Gameplay">
+            <setting name="Transmission">Manual</setting>
+            <setting name="Brake Smoothing">Off</setting>
+        </group>
+        <group name="Settings → Driving">
+            <setting name="Preset">Expert</setting>
+        </group>
+        <group name="Settings → Controls → Wheel">
+            <setting name="Steering Range">100</setting>
+            <setting name="Wheel Max Rotation">270</setting>
+            <setting name="Shifter Type">Sequential / H Pattern</setting>
+        </group>
+        <group name="Settings → Controls → Wheel → Force Feedback (Preset)">
+            <setting name="Force Feedback Preset">Low Torque</setting>
+        </group>
+        <group name="Settings → Controls → Wheel → Force Feedback (Driving Forces)">
+            <setting name="Strength">100</setting>
+            <setting name="Balance">75</setting>
+            <setting name="Collision">50</setting>
+            <setting name="Overdrive">0</setting>
+        </group>
+        <group name="Settings → Controls → Wheel → Force Feedback (Friction)">
+            <setting name="Strength">100</setting>
+        </group>
+        <group name="Settings → Controls → Wheel → Force Feedback (Spring)">
+            <setting name="Strength">0</setting>
+            <setting name="Dead Band">5</setting>
+        </group>
+        <group name="Settings → Adv. Controls">
+            <setting name="Car Handling Config">Steering Wheel</setting>
+        </group>
+    </game>
+    <game id="nascar-heat-2" name="NASCAR Heat 2" source="https://www.briankoponen.com/nascar-heat-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Wheel">
+            <setting name="Input Device">Steering Wheel</setting>
+            <setting name="Rotation Angle">180°</setting>
+        </group>
+        <group name="Options → Controls">
+            <setting name="Steering Sensitivity">0</setting>
+            <setting name="Brake Sensitivity">-5</setting>
+            <setting name="Throttle Sensitivity">-5</setting>
+            <setting name="Force Feedback Strength">+5</setting>
+            <setting name="Impact Effect">On</setting>
+        </group>
+    </game>
+    <game id="nascar-heat-3" name="NASCAR Heat 3" source="https://www.briankoponen.com/nascar-heat-3-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Input Device">
+            <setting name="Input Device">Wheel</setting>
+            <setting name="Rotation Angle">240°</setting>
+        </group>
+        <group name="Options → Controls">
+            <setting name="Steering Deadzone">-5</setting>
+            <setting name="Steering Range">+5</setting>
+            <setting name="Steering Sensitivity">0</setting>
+            <setting name="Brake Sensitivity">-5</setting>
+            <setting name="Throttle Sensitivity">-5</setting>
+        </group>
+        <group name="Options → Controls → Controller Features">
+            <setting name="Force Feedback Strength">+1 (Tarmac) / +3 (Dirt)</setting>
+            <setting name="Impact Effect">On</setting>
+        </group>
+    </game>
+    <game id="nascar-heat-4" name="NASCAR Heat 4" source="https://www.briankoponen.com/nascar-heat-4-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <group name="Options → Player 1 Controls">
+            <setting name="Input Device">Steering Wheel</setting>
+            <setting name="Rotation Angle">240°</setting>
+        </group>
+        <group name="Force Feedback">
+            <setting name="Effect Strength">-1 (Tarmac) / +2 (Dirt)</setting>
+            <setting name="Impact Effect">On</setting>
+        </group>
+        <group name="Deadzones">
+            <setting name="Steering">-5</setting>
+            <setting name="Brake">-5</setting>
+            <setting name="Throttle">-5</setting>
+            <setting name="Clutch">-5</setting>
+        </group>
+        <group name="Sensitivity">
+            <setting name="Steering Range">+5</setting>
+            <setting name="Steering Sensitivity">0</setting>
+            <setting name="Brake Sensitivity">-5</setting>
+            <setting name="Throttle Sensitivity">-5</setting>
+        </group>
+    </game>
+    <game id="nascar-heat-5" name="NASCAR Heat 5" source="https://www.briankoponen.com/nascar-heat-5-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <group name="Options → Player 1 Controls">
+            <setting name="Input Device">Steering Wheel</setting>
+            <setting name="Rotation Angle">240°</setting>
+        </group>
+        <group name="Force Feedback">
+            <setting name="Effect Strength">-1 (Tarmac) / +4 (Dirt)</setting>
+            <setting name="Impact Effect">On</setting>
+        </group>
+        <group name="Deadzones">
+            <setting name="Steering">-5</setting>
+            <setting name="Brake">-5</setting>
+            <setting name="Throttle">-5</setting>
+            <setting name="Clutch">-5</setting>
+        </group>
+        <group name="Sensitivity">
+            <setting name="Steering Range">+5</setting>
+            <setting name="Steering Sensitivity">0</setting>
+            <setting name="Brake Sensitivity">-5</setting>
+            <setting name="Throttle Sensitivity">-5</setting>
+        </group>
+        <group name="Options → Gameplay">
+            <setting name="Hide Cockpit Wheel">On</setting>
+        </group>
+    </game>
+    <game id="nascar-heat-evolution" name="NASCAR Heat Evolution" source="https://www.briankoponen.com/nascar-heat-evolution-thrustmaster-tx-t300-settings/">
+        <wheel rotation="240" gain="75" spring="100" damper="100" />
+        <group name="First Time Setup">
+            <setting name="Is a Steering Wheel">Yes</setting>
+            <setting name="Has Force Feedback">Yes</setting>
+            <setting name="Steering Deadzone">0.0</setting>
+        </group>
+        <group name="Options → Game Settings → Advanced Settings">
+            <setting name="Physics">Simulation</setting>
+            <setting name="Transmission">Manual</setting>
+        </group>
+        <group name="Options → Controls">
+            <setting name="Device Rotation Range">180 degrees</setting>
+            <setting name="Steering Sensitivity">0</setting>
+            <setting name="Brake Sensitivity">-5</setting>
+            <setting name="Throttle Sensitivity">-5</setting>
+            <setting name="Force Feedback Strength">+5</setting>
+            <setting name="Impact Effects">On</setting>
+        </group>
+    </game>
+    <game id="nascar-racing-2003-season" name="NASCAR Racing 2003 Season" source="https://www.briankoponen.com/nascar-racing-2003-season-thrustmaster-tx-t300-settings/">
+        <wheel rotation="270" gain="75" spring="100" damper="100" />
+        <note>Calibrate under Options → Controls → Calibrate.</note>
+        <group name="Options → Control Assignments → Advanced">
+            <setting name="Steering Momentum">0%</setting>
+            <setting name="Throttle Momentum">0%</setting>
+            <setting name="Brake Momentum">0%</setting>
+            <setting name="Steering Assistance">0%</setting>
+            <setting name="Steering Linearity">100%</setting>
+            <setting name="Boost Steering at Low Speeds">Unchecked</setting>
+            <setting name="Use any keys for Driving Input">Unchecked</setting>
+        </group>
+        <group name="Options → Controls">
+            <setting name="Controller Options">DirectInput Driver</setting>
+            <setting name="Force Feedback">Checked</setting>
+            <setting name="Strength - Short Track">35-40%</setting>
+            <setting name="Strength - 1.5 Mile">55-75%</setting>
+            <setting name="Strength - Superspeedway">60-75%</setting>
+            <setting name="Strength - Road Course">40-45%</setting>
+            <setting name="Damping">0%</setting>
+            <setting name="Latency">0ms</setting>
+        </group>
+        <group name="Options → Driving Aids">
+            <setting name="Anti-Lock Brakes">Off</setting>
+            <setting name="Automatic Shifting">Off</setting>
+            <setting name="Automatic Clutch">Off</setting>
+            <setting name="Traction Control">Off</setting>
+            <setting name="Stability Control">On / Off</setting>
+            <setting name="Show Ideal Racing Line">Off</setting>
+        </group>
+    </game>
+    <game id="need-for-speed-heat" name="Need For Speed Heat" source="https://www.briankoponen.com/need-for-speed-heat-thrustmaster-tx-t300-settings/">
+        <wheel rotation="480" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls">
+            <setting name="Wheel Deadzone">0.0%</setting>
+            <setting name="Wheel Force Feedback">50.0%</setting>
+            <setting name="Wheel Tire Force">100.0%</setting>
+            <setting name="Wheel Spring Force">5.0%</setting>
+            <setting name="Wheel Damper Force">0.0%</setting>
+            <setting name="Wheel Surface Force">20.0%</setting>
+            <setting name="Wheel Collision Force">70.0%</setting>
+        </group>
+    </game>
+    <game id="need-for-speed-unbound" name="Need For Speed Unbound" source="https://www.briankoponen.com/need-for-speed-unbound-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Settings and Accessibility → Controls">
+            <setting name="Controller Vibration">On</setting>
+            <setting name="Deadzone">0%</setting>
+        </group>
+        <group name="Settings and Accessibility → Driving">
+            <setting name="Gearbox Type">Manual</setting>
+            <setting name="Auto Reverse">Off</setting>
+        </group>
+        <group name="Handling Tuning">
+            <setting name="Traction Control">Off</setting>
+        </group>
+    </game>
+    <game id="project-cars" name="Project CARS" source="https://www.briankoponen.com/project-cars-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate the wheel and pedals. See the full guide for the Jack Spade files and force curve calibration.</note>
+        <group name="PCars Force Curve Modifier">
+            <setting name="Test Type">Linear Force Test</setting>
+            <setting name="Number of Samples">4</setting>
+            <setting name="Step duration">300</setting>
+            <setting name="Wheel Rotation">1080</setting>
+        </group>
+        <group name="Options &amp; Help → Controls → Configuration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Speed Sensitivity">0</setting>
+            <setting name="Controller Filtering Sensitivity">0</setting>
+            <setting name="Damper Saturation">0</setting>
+            <setting name="Force Feedback">100</setting>
+        </group>
+        <group name="Options &amp; Help → Controls → Control Scheme → Calibrate Force Feedback">
+            <setting name="Tire Force">75</setting>
+            <setting name="Per Wheel Movement">0.00</setting>
+            <setting name="Per Wheel Movement Squared">0.00</setting>
+            <setting name="Wheel Position Smoothing">0.04</setting>
+            <setting name="Deadzone Removal Range">0.19 (Deadzone Removal value from FCM)</setting>
+            <setting name="Deadzone Removal Falloff">0.01</setting>
+            <setting name="Linkage Scale">0.00</setting>
+            <setting name="Linkage Stiffness">1.00</setting>
+            <setting name="Linkage Damping">1.00</setting>
+            <setting name="Relative Adjust Gain">1.50</setting>
+            <setting name="Relative Adjust Bleed">0.10</setting>
+            <setting name="Relative Adjust Clamp">1.00</setting>
+            <setting name="Scoop Knee">0.83 (Scoop Knee value from FCM)</setting>
+            <setting name="Scoop Reduction">0.32 (Scoop Reduction value from FCM)</setting>
+            <setting name="Soft Clipping (Half Input)">0.80</setting>
+            <setting name="Soft Clipping (Full Output)">1.39</setting>
+            <setting name="Menu Spring Strength">0.40</setting>
+            <setting name="Low Speed Spring Coefficient">0.92</setting>
+            <setting name="Low Speed Spring Saturation">1.00</setting>
+            <setting name="Steering Gain">1.00</setting>
+        </group>
+    </game>
+    <game id="project-cars-2" name="Project CARS 2" source="https://www.briankoponen.com/project-cars-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Calibrate the wheel and pedals in-game.</note>
+        <group name="Options → Controls → Configuration">
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Speed Sensitivity">0</setting>
+        </group>
+        <group name="Options → Controls → Force Feedback">
+            <setting name="Flavour">Custom</setting>
+            <setting name="Gain">100</setting>
+            <setting name="Volume">40</setting>
+            <setting name="Tone">50</setting>
+            <setting name="FX">15</setting>
+            <setting name="Menu">0.40</setting>
+        </group>
+    </game>
+    <game id="project-cars-3" name="Project CARS 3" source="https://www.briankoponen.com/project-cars-3-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Gameplay">
+            <setting name="Stability Control">Off</setting>
+            <setting name="Traction Control">Off</setting>
+        </group>
+        <group name="Settings → Wheel &amp; Force Feedback">
+            <setting name="Strength">75</setting>
+            <setting name="Tone">80</setting>
+            <setting name="Vibration">100</setting>
+            <setting name="Menu Spring Strength">40</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Steering Sensitivity">50</setting>
+            <setting name="Throttle Deadzone">0</setting>
+            <setting name="Throttle Sensitivity">50</setting>
+            <setting name="Brake Deadzone">0</setting>
+            <setting name="Brake Sensitivity">30</setting>
+        </group>
+    </game>
+    <game id="project-motor-racing" name="Project Motor Racing" source="https://www.briankoponen.com/project-motor-racing-thrustmaster-tx-t300-settings/">
+        <wheel rotation="900" gain="75" spring="100" damper="100" />
+        <group name="Settings → Controls → Thrustmaster TX/T300 → Input Device Settings">
+            <setting name="Global Force Feedback Gain">100</setting>
+            <setting name="Low Force Boost">5</setting>
+            <setting name="Brake Feel Boost">20</setting>
+            <setting name="Force Feedback Smoothing">0</setting>
+            <setting name="Force Feedback Headroom">150</setting>
+            <setting name="Rumble Strength">100</setting>
+        </group>
+        <group name="Vehicle Setup → Steering Wheel">
+            <setting name="Steering Rack Rate">1.2</setting>
+            <setting name="Steering Stiffness">default</setting>
+            <setting name="Steering Damping">default</setting>
+            <setting name="Strength">1.00</setting>
+            <setting name="Rack Feel">0.92</setting>
+            <setting name="Alignment Boost">0.40</setting>
+            <setting name="Load Boost">0.80</setting>
+            <setting name="Friction">-0.25 - +0.25</setting>
+            <setting name="EQ Low">0.9</setting>
+            <setting name="EQ Medium">1.00</setting>
+            <setting name="EQ High">2.00</setting>
+        </group>
+    </game>
+    <game id="race-driver-grid" name="Race Driver: GRID" source="https://www.briankoponen.com/race-driver-grid-thrustmaster-tx-t300-settings/">
+        <wheel rotation="180" gain="75" spring="100" damper="100" />
+        <note>The full guide has device action maps for wheel detection and bindings.</note>
+        <group name="Options → Driving Options → Driving Assists">
+            <setting name="Traction Control">Off</setting>
+            <setting name="Transmission">Manual</setting>
+            <setting name="Braking Assist">Off</setting>
+            <setting name="Stability Control">Off</setting>
+        </group>
+        <group name="Options → Driving Options → Advanced">
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Acceleration Pedal Deadzone">0%</setting>
+            <setting name="Acceleration Pedal Saturation">100%</setting>
+            <setting name="Brake Pedal Deadzone">0%</setting>
+            <setting name="Brake Pedal Saturation">100%</setting>
+        </group>
+        <group name="Options → Driving Options → Force Feedback / Vibration">
+            <setting name="Force / Vibration">On</setting>
+            <setting name="Force Strength">60%</setting>
+            <setting name="Force Weight">0%</setting>
+            <setting name="Effects Strength">100%</setting>
+        </group>
+    </game>
+    <game id="raceroom-racing-experience" name="RaceRoom Racing Experience" source="https://www.briankoponen.com/raceroom-racing-experience-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <note>Run the Controls Setup Wizard to calibrate the wheel and pedals and assign wheel buttons.</note>
+        <group name="Options → Control → Wheel + Pedals">
+            <setting name="Steering Rotation Mode">Auto</setting>
+            <setting name="Speed Sensitive Steering">0%</setting>
+            <setting name="Steering Dead Zone">0%</setting>
+            <setting name="Steering Sensitivity">50%</setting>
+            <setting name="Steering Curve Exponent">x1</setting>
+        </group>
+        <group name="Options → Control → Force Feedback">
+            <setting name="Force Feedback">On</setting>
+            <setting name="Inverted Force Feedback">Off</setting>
+            <setting name="FFB Strength">100%</setting>
+            <setting name="FFB Minimum Force">2%</setting>
+            <setting name="FFB Maximum Force">100%</setting>
+            <setting name="Power Steering">Personal Preference</setting>
+            <setting name="Stationary Friction">100%</setting>
+            <setting name="Smoothing">25%</setting>
+            <setting name="Gyro Damping">0%</setting>
+            <setting name="Gyro Effect">0%</setting>
+            <setting name="Road Noise">50%</setting>
+            <setting name="Engine Vibrations">0%</setting>
+            <setting name="Gearshift Effects">0%</setting>
+        </group>
+    </game>
+    <game id="rennsport" name="RENNSPORT" source="https://www.briankoponen.com/rennsport-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="100" spring="100" damper="100" />
+        <group name="Options → Controls → Force Feedback → Wheel Base">
+            <setting name="Forces Strength">100</setting>
+            <setting name="Invert Force Feedback">On</setting>
+            <setting name="Filter">2</setting>
+            <setting name="Sensitivity">135</setting>
+            <setting name="Minimum Force">3</setting>
+            <setting name="Tick Rate">400</setting>
+            <setting name="FFB Clipping Point Offset">0.00</setting>
+        </group>
+    </game>
+    <game id="rfactor-2" name="rFactor 2" source="https://www.briankoponen.com/rfactor-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Calibrate Controls → Force Feedback Settings">
+            <setting name="Type">Wheel</setting>
+            <setting name="Smoothing">2</setting>
+            <setting name="Car specific multiplier">90%</setting>
+            <setting name="Minimum steering torque">2.0%</setting>
+            <setting name="Force feedback strength">-100%</setting>
+        </group>
+        <group name="Options → Calibrate Controls → Steering Settings">
+            <setting name="Rotation limit mode">Device Driver</setting>
+            <setting name="Max wheel angle mode">Automatic</setting>
+            <setting name="Range set by vehicle">On</setting>
+            <setting name="Speed sensitivity">0%</setting>
+            <setting name="Exaggerate yaw">0.0%</setting>
+            <setting name="Look ahead">0.0%</setting>
+        </group>
+        <group name="FFB Meter On-Screen Display">
+            <setting name="Top">0</setting>
+            <setting name="Left">0</setting>
+            <setting name="Width">40</setting>
+            <setting name="Height">140</setting>
+            <setting name="Background Color">Transparent</setting>
+            <setting name="Gauge Color">Red</setting>
+        </group>
+    </game>
+    <game id="richard-burns-rally" name="Richard Burns Rally" source="https://www.briankoponen.com/richard-burns-rally-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="RallySimsFans Launcher → Controls">
+            <setting name="Throttle Pedal Inverted">Unchecked</setting>
+            <setting name="Brake Pedal Inverted">Unchecked</setting>
+            <setting name="Clutch Pedal Inverted">Unchecked</setting>
+        </group>
+        <group name="RallySimsFans Launcher → Controls → Force Feedback Settings">
+            <setting name="Use FFB Effects">On</setting>
+            <setting name="Parallel FFB Effects">1000</setting>
+            <setting name="FFB Sensitivity on Gravel">530 (AWD) 430 (RWD)</setting>
+            <setting name="FFB Sensitivity on Tarmac">530 (AWD) 430 (RWD)</setting>
+            <setting name="FFB Sensitivity on Snow">580 (AWD) 480 (RWD)</setting>
+            <setting name="FFB Deadzone Range">0%</setting>
+            <setting name="Force Threshold">0%</setting>
+            <setting name="Adjust Steering Wheel Range Per Car">On</setting>
+            <setting name="Steering Wheel FFB Compatibility Mode">Off</setting>
+        </group>
+        <group name="Richard Burns Rally → Main Menu → Options → Controls → Force Feedback">
+            <setting name="Force Feedback">On</setting>
+            <setting name="Strength">100%</setting>
+            <setting name="Direction">Normal</setting>
+            <setting name="Autocenter Wheel">Off</setting>
+        </group>
+    </game>
+    <game id="roadcraft" name="RoadCraft" source="https://www.briankoponen.com/roadcraft-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Settings → Steering Wheel">
+            <setting name="Type">DirectInput</setting>
+            <setting name="Presets">Thrustmaster T248 (Xbox)</setting>
+            <setting name="Invert Wheel">Off</setting>
+            <setting name="Wheel Sensitivity">1</setting>
+            <setting name="Paired Pedals">Off</setting>
+            <setting name="Invert Brake">Off</setting>
+            <setting name="Invert Throttle">Off</setting>
+            <setting name="Brake Pedal Sensitivity">2</setting>
+            <setting name="Friction Gain">0.7</setting>
+            <setting name="Spring Constant">0.7</setting>
+            <setting name="Vibrotactile Force Gain">0.0</setting>
+            <setting name="Tilt Gain">0.5</setting>
+            <setting name="Collision Gain">0.5</setting>
+            <setting name="Logitech TrueForce">0.0</setting>
+        </group>
+    </game>
+    <game id="shift-2-unleashed" name="Shift 2 Unleashed" source="https://www.briankoponen.com/shift-2-unleashed-thrustmaster-tx-t300-settings/">
+        <wheel rotation="480" gain="75" spring="100" damper="0" />
+        <group name="Options → Gameplay">
+            <setting name="Traction Control">No</setting>
+            <setting name="Stability Control">No</setting>
+        </group>
+        <group name="Options → Gameplay → Controls">
+            <setting name="Preset Config">Custom Wheel</setting>
+            <setting name="Gears">Manual</setting>
+        </group>
+        <group name="Options → Gameplay → Adjust Controls → Advanced">
+            <setting name="Force Feedback Strength">100%</setting>
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Sensitivity">50%</setting>
+            <setting name="Throttle Deadzone">0%</setting>
+            <setting name="Brake Deadzone">0%</setting>
+            <setting name="Speed Sensitivity">0%</setting>
+            <setting name="Speed Sensitivity (Drift)">0%</setting>
+            <setting name="Steering Lock">100%</setting>
+            <setting name="Steering Lock (Drift)">75%</setting>
+        </group>
+    </game>
+    <game id="snowrunner" name="SnowRunner" source="https://www.briankoponen.com/snowrunner-thrustmaster-tx-t300-settings/">
+        <wheel rotation="390" gain="75" spring="100" damper="100" />
+        <group name="Settings → Game">
+            <setting name="Steering Mode">Steering Wheel</setting>
+        </group>
+        <group name="Settings → Steering Wheel">
+            <setting name="Type">Thrustmaster</setting>
+            <setting name="Wheel Presets">TX / T300</setting>
+            <setting name="Wheel Sensitivity">1.00</setting>
+            <setting name="Force Feedback">0.80</setting>
+            <setting name="Tilt Gain">0.30</setting>
+            <setting name="Friction Base Level">0.40</setting>
+            <setting name="Friction Gain">1.00</setting>
+            <setting name="Spring Gain">0.30</setting>
+            <setting name="Collision Gain">1.00</setting>
+            <setting name="Vibrotactile Force Gain">0.00</setting>
+        </group>
+    </game>
+    <game id="sebastien-loeb-rally-evo" name="Sébastien Loeb Rally EVO" source="https://www.briankoponen.com/sebastien-loeb-rally-evo-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="100" spring="100" damper="100" />
+        <group name="Options → Control Options → Wheel Settings">
+            <setting name="Steering Linearity">0</setting>
+            <setting name="Steering Deadzone">0</setting>
+            <setting name="Speed Sensitivity">0</setting>
+            <setting name="Force Feedback Intensity">30</setting>
+            <setting name="Vibration Intensity">100</setting>
+            <setting name="Set Steering Angle">Automatic</setting>
+        </group>
+    </game>
+    <game id="taxi-life" name="Taxi Life" source="https://www.briankoponen.com/taxi-life-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Game Settings → Gameplay">
+            <setting name="Gearbox Modes">Simulation / Simulation + Clutch</setting>
+        </group>
+        <group name="System Settings → Controls">
+            <setting name="Device Type">Steering Wheel</setting>
+            <setting name="Force Feedback Damper">100%</setting>
+            <setting name="Force Feedback Spring">75%</setting>
+            <setting name="Force Feedback Constant">100%</setting>
+            <setting name="Force Feedback Periodic">90%</setting>
+            <setting name="Custom Setup">On</setting>
+        </group>
+        <group name="System Settings → Controls → T300 Only">
+            <setting name="Steering Wheel Device">Thrustmaster T300RS Racing Wheel</setting>
+            <setting name="Presets">Thrustmaster T300RS</setting>
+            <setting name="Steering Wheel Rotation Angle">1080</setting>
+        </group>
+    </game>
+    <game id="test-drive-unlimited-solar-crown" name="Test Drive Unlimited Solar Crown" source="https://www.briankoponen.com/test-drive-unlimited-solar-crown-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls">
+            <setting name="Device">Thrustmaster TX / T300</setting>
+            <setting name="Automatic Clutch">Personal Preference</setting>
+            <setting name="Maximum Wheel Angle">540</setting>
+            <setting name="Overall Vibration">5</setting>
+            <setting name="Overall Force">100</setting>
+            <setting name="Self Aligning Torque">55</setting>
+            <setting name="Tire Load">25</setting>
+            <setting name="Self-Centering">30</setting>
+            <setting name="Wheel Recentering Force">100</setting>
+        </group>
+    </game>
+    <game id="the-crew" name="The Crew" source="https://www.briankoponen.com/the-crew-thrustmaster-tx-t300-settings/">
+        <wheel rotation="360" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls">
+            <setting name="Vehicle Handling Help Level">Hardcore</setting>
+            <setting name="Gearbox">Manual</setting>
+            <setting name="Controller Type">Wheel</setting>
+        </group>
+        <group name="Options → Wheel Controls">
+            <setting name="Force Feedback">-1</setting>
+            <setting name="Steering Sensitivity">100%</setting>
+            <setting name="Steering Deadzone">0%</setting>
+            <setting name="Steering Highest">100%</setting>
+        </group>
+    </game>
+    <game id="the-crew-2" name="The Crew 2" source="https://www.briankoponen.com/the-crew-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Profile → Vehicles → Performance → Pro Settings">
+            <setting name="Traction Control">0%</setting>
+            <setting name="ABS">0%</setting>
+            <setting name="ESP">0%</setting>
+            <setting name="Drift Assist">0%</setting>
+        </group>
+        <group name="Options → Controls">
+            <setting name="Cockpit Camera Animation">0%</setting>
+        </group>
+        <group name="Options → Wheel Controls">
+            <setting name="Force Feedback">+2</setting>
+            <setting name="Gearbox">Sequential / H-Pattern</setting>
+            <setting name="Wheel Range">360°</setting>
+            <setting name="Steering Preset">Precise</setting>
+            <setting name="Throttle Preset">Precise</setting>
+            <setting name="Brakes Preset">Precise</setting>
+        </group>
+    </game>
+    <game id="the-crew-motorfest" name="The Crew Motorfest" source="https://www.briankoponen.com/the-crew-motorfest-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Difficulty">
+            <setting name="Auto Braking">Off</setting>
+            <setting name="Auto Steering">Off</setting>
+            <setting name="Cockpit View">On</setting>
+            <setting name="ABS">Off (personal preference)</setting>
+            <setting name="Traction Control">Off</setting>
+            <setting name="ESP">Off</setting>
+            <setting name="Drift Assist">Off</setting>
+            <setting name="Counter Steering Assist">Off</setting>
+        </group>
+        <group name="Options → Controls → Wheel Controls">
+            <setting name="Force Feedback">65</setting>
+            <setting name="Damper">70</setting>
+            <setting name="Vibration">45</setting>
+            <setting name="Gearbox">Sequential / H-Shifter</setting>
+            <setting name="Dynamic Range">On</setting>
+            <setting name="Steering Preset">Default</setting>
+            <setting name="Throttle Preset">Default</setting>
+            <setting name="Brake Preset">Default</setting>
+            <setting name="Clutch Preset">Default</setting>
+        </group>
+    </game>
+    <game id="tokyo-xtreme-racer" name="Tokyo Xtreme Racer" source="https://www.briankoponen.com/tokyo-xtreme-racer-thrustmaster-tx-t300-settings/">
+        <wheel rotation="270" gain="75" spring="100" damper="100" />
+        <group name="Option → Controller Settings:Drive → Thrustmaster TX / T300">
+            <setting name="FFB (Force Feedback)">500</setting>
+            <setting name="Returning Wheel">100</setting>
+            <setting name="When hitting a wall or a car">100</setting>
+            <setting name="Poor road surface">100</setting>
+            <setting name="Shifting gears">100</setting>
+            <setting name="Steering Angle Correction">Off</setting>
+        </group>
+    </game>
+    <game id="vrally-4" name="V-Rally 4" source="https://www.briankoponen.com/vrally-4-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Key Bindings → Steering">
+            <setting name="Sensitivity">0</setting>
+            <setting name="Deadzone">0%</setting>
+            <setting name="Maximum Angle">535</setting>
+        </group>
+        <group name="Options → Controls → Vibration &amp; Feedback">
+            <setting name="Overall Effects">On</setting>
+            <setting name="Overall Force">100</setting>
+            <setting name="Overall Damping">0</setting>
+            <setting name="Self Aligning Torque">80</setting>
+            <setting name="Road Feedback">0</setting>
+            <setting name="Overall Vibration">100</setting>
+            <setting name="Suspension">100</setting>
+            <setting name="Tyre Slip">0</setting>
+            <setting name="Collision">100</setting>
+            <setting name="Ground Surface">50</setting>
+            <setting name="Engine">40</setting>
+            <setting name="Steering Centre Force">100</setting>
+        </group>
+    </game>
+    <game id="wrc-10" name="WRC 10" source="https://www.briankoponen.com/wrc-10-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Key Bindings">
+            <setting name="Steer Left Sensitivity">0</setting>
+            <setting name="Steer Left Deadzone">0</setting>
+            <setting name="Steer Left Saturation">100</setting>
+            <setting name="Steer Left Rescale">Off</setting>
+            <setting name="Steer Left Invert">On</setting>
+            <setting name="Steer Right Sensitivity">0</setting>
+            <setting name="Steer Right Deadzone">0</setting>
+            <setting name="Steer Right Saturation">100</setting>
+            <setting name="Steer Right Rescale">Off</setting>
+            <setting name="Steer Right Invert">Off</setting>
+        </group>
+        <group name="Options → Controls → Settings">
+            <setting name="Max wheel angle">540</setting>
+            <setting name="Overall force">90-110</setting>
+            <setting name="Self aligning torque">85</setting>
+            <setting name="Tyre load">54</setting>
+            <setting name="Self centre">85</setting>
+            <setting name="Recentre force">100</setting>
+            <setting name="Overall vibration">100</setting>
+            <setting name="Tyre slip">0</setting>
+            <setting name="Suspension">100</setting>
+            <setting name="Ground surface">30</setting>
+            <setting name="Engine">20</setting>
+            <setting name="Collision">100</setting>
+        </group>
+    </game>
+    <game id="wrc-7" name="WRC 7" source="https://www.briankoponen.com/wrc-7-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Steering Wheel → Settings">
+            <setting name="Steering Sensitivity">50%</setting>
+            <setting name="Steering Dead Zone">0%</setting>
+            <setting name="Max Wheel Angle">540</setting>
+        </group>
+        <group name="Options → Controls → Steering Wheel → Force Feedback and Vibrations">
+            <setting name="Force Feedback Level">50%</setting>
+            <setting name="Level of Force Feedback Vibration">100%</setting>
+            <setting name="Spring Force">75%</setting>
+            <setting name="Shock Absorber Force">0%</setting>
+            <setting name="Constant Force">55%</setting>
+            <setting name="Friction Vibration">60%</setting>
+            <setting name="Engine Vibration">0%</setting>
+            <setting name="Impact Vibration">60%</setting>
+        </group>
+    </game>
+    <game id="wrc-8" name="WRC 8" source="https://www.briankoponen.com/wrc-8-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Key Bindings → Steering">
+            <setting name="Sensitivity">1</setting>
+            <setting name="Deadzone">0</setting>
+            <setting name="Saturation">100</setting>
+            <setting name="Rescale">Off</setting>
+            <setting name="Invert">Off</setting>
+        </group>
+        <group name="Options → Controls → Settings">
+            <setting name="Max wheel angle">540</setting>
+            <setting name="Overall force">100</setting>
+            <setting name="Self aligning torque">80</setting>
+            <setting name="Tyre load">0</setting>
+            <setting name="Self centre">0</setting>
+            <setting name="Recentre force">100</setting>
+            <setting name="Overall Vibration">100</setting>
+            <setting name="Tyre slip">0</setting>
+            <setting name="Suspension">70</setting>
+            <setting name="Ground surface">0</setting>
+            <setting name="Engine">15</setting>
+            <setting name="Collision">100</setting>
+        </group>
+    </game>
+    <game id="wrc-9" name="WRC 9" source="https://www.briankoponen.com/wrc-9-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Key Bindings">
+            <setting name="Steer Left Sensitivity">0</setting>
+            <setting name="Steer Left Deadzone">0</setting>
+            <setting name="Steer Left Saturation">100</setting>
+            <setting name="Steer Left Rescale">Off</setting>
+            <setting name="Steer Left Invert">On</setting>
+            <setting name="Steer Right Sensitivity">0</setting>
+            <setting name="Steer Right Deadzone">0</setting>
+            <setting name="Steer Right Saturation">100</setting>
+            <setting name="Steer Right Rescale">Off</setting>
+            <setting name="Steer Right Invert">Off</setting>
+        </group>
+        <group name="Options → Controls → Settings">
+            <setting name="Max wheel angle">540</setting>
+            <setting name="Overall force">100</setting>
+            <setting name="Self aligning torque">90</setting>
+            <setting name="Tyre load">50</setting>
+            <setting name="Self centre">70</setting>
+            <setting name="Recentre force">100</setting>
+            <setting name="Overall vibration">100</setting>
+            <setting name="Tyre slip">0</setting>
+            <setting name="Suspension">100</setting>
+            <setting name="Ground surface">30</setting>
+            <setting name="Engine">20</setting>
+            <setting name="Collision">100</setting>
+        </group>
+    </game>
+    <game id="wrc-generations" name="WRC Generations" source="https://www.briankoponen.com/wrc-generations-thrustmaster-tx-t300-settings/">
+        <wheel rotation="1080" gain="75" spring="100" damper="100" />
+        <group name="Options → Controls → Key Bindings">
+            <setting name="Steer Left Sensitivity">0</setting>
+            <setting name="Steer Left Deadzone">0</setting>
+            <setting name="Steer Left Saturation">100</setting>
+            <setting name="Steer Left Rescale">Off</setting>
+            <setting name="Steer Left Invert">On</setting>
+            <setting name="Steer Right Sensitivity">0</setting>
+            <setting name="Steer Right Deadzone">0</setting>
+            <setting name="Steer Right Saturation">100</setting>
+            <setting name="Steer Right Rescale">Off</setting>
+            <setting name="Steer Right Invert">Off</setting>
+        </group>
+        <group name="Options → Controls → Settings → General">
+            <setting name="Max Wheel Angle">540</setting>
+        </group>
+        <group name="Options → Controls → Settings → Force &amp; Effects">
+            <setting name="Overall Force">150</setting>
+            <setting name="Self Aligning Torque">40</setting>
+            <setting name="Tyre Load">110</setting>
+            <setting name="Self Centre">0</setting>
+            <setting name="Recentre Force">100</setting>
+            <setting name="Ground Surface">60</setting>
+        </group>
+        <group name="Options → Controls → Settings → Vibration">
+            <setting name="Overall Vibration">100</setting>
+            <setting name="Tyre Slip">15</setting>
+            <setting name="Suspension">60</setting>
+            <setting name="Ground Surface">50</setting>
+            <setting name="Engine">40</setting>
+            <setting name="Collision">100</setting>
+        </group>
+    </game>
+    <game id="wreckfest" name="Wreckfest" source="https://www.briankoponen.com/wreckfest-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Wreckfest Settings">
+            <setting name="Force Feedback">55%</setting>
+            <setting name="Steering Dead Zone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Sensitivity">0%</setting>
+            <setting name="Steering Speed Sensitivity">0%</setting>
+            <setting name="Accelerator Saturation">100%</setting>
+            <setting name="Accelerator Dead Zone">0%</setting>
+            <setting name="Brake Saturation">100%</setting>
+            <setting name="Brake Dead Zone">0%</setting>
+        </group>
+    </game>
+    <game id="wreckfest-2" name="Wreckfest 2" source="https://www.briankoponen.com/wreckfest-2-thrustmaster-tx-t300-settings/">
+        <wheel rotation="540" gain="75" spring="100" damper="100" />
+        <group name="Options → Settings → Controller">
+            <setting name="Controller">Thrustmaster TX / T300</setting>
+            <setting name="Controller Type">Wheel</setting>
+            <setting name="Force Feedback Gain">90%</setting>
+            <setting name="Main Force">80%</setting>
+            <setting name="Dynamic Damping">30%</setting>
+            <setting name="Low Force Boost">5%</setting>
+            <setting name="Steering Lock">540</setting>
+            <setting name="Steering Dead Zone">0%</setting>
+            <setting name="Steering Saturation">100%</setting>
+            <setting name="Steering Sensitivity">50%</setting>
+            <setting name="Steering Speed Sensitivity">0%</setting>
+        </group>
+        <group name="Assists">
+            <setting name="Shifting">Manual / Manual + Clutch</setting>
+            <setting name="ABS">Personal Preference</setting>
+            <setting name="Traction Control">None</setting>
+            <setting name="Stability Control">None</setting>
+        </group>
+    </game>
+</presets>
