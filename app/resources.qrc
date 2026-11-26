@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/t150">
+        <file>appearance.qss</file>
+        <file>game-presets.xml</file>
+        <file>icons/24.png</file>
+        <file>icons/48.png</file>
+        <file>icons/128.png</file>
+        <file>icons/check-dark.png</file>
+        <file>icons/check-light.png</file>
+        <file>icons/down-dark.png</file>
+        <file>icons/down-light.png</file>
+        <file>icons/up-dark.png</file>
+        <file>icons/up-light.png</file>
+    </qresource>
+</RCC>

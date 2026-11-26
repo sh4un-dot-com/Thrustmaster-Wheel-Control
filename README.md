@@ -195,6 +195,52 @@ Host-side packet-size / encode check (no kernel headers):
 make test-encode
 ```
 
+## Thrustmaster Wheel Settings
+
+The Linux desktop app runs on KDE 4 with Qt 4.8. It also builds with Qt 5
+or Qt 6 for newer desktops. It uses the installed `hid-t150` driver and
+its udev rules to configure the wheel from your desktop session.
+
+Build with a C++ compiler, CMake 3.10 or newer, and the Qt development
+packages for your desktop:
+
+```sh
+mkdir -p build/t150-control
+cd build/t150-control
+cmake ../../app
+cmake --build .
+./t150-control
+```
+
+For a KDE 4 build, use `cmake ../../app -DT150_QT_MAJOR=4`. The
+default build picks the newest available Qt version. To add the app to
+the desktop launcher, install the binary, launcher, and steering-wheel
+icons from the build directory:
+
+```sh
+sudo cmake --build . --target install
+```
+
+Select the connected T150 or TMX and double-click a game to apply its
+preset. To review or edit it first, select the game and click **Apply to
+wheel** when ready.
+Each preset applies wheel rotation, global gain, spring and damper
+scaling, and game-managed centering. The **In-game settings** tab shows
+the values to enter in the game and links to the original guide for
+calibration, mods, and other setup steps.
+
+The driver limits rotation to 270°–1080° for the T150 and 270°–900° for
+the TMX. The app shows the effective angle when a guide requests a value
+outside that range. The Linux driver has one global gain and exposes
+spring and damper scaling. Detailed Windows options such as BOOST and
+independent periodic strength are available in the original guides.
+
+Use **Read wheel** to load the connected wheel’s current values. You
+can edit the controls and save named profiles locally, including while
+the wheel is disconnected. Closing the window keeps the app in the
+system tray when the desktop supports one. Choose **Quit** from the
+steering-wheel icon to exit.
+
 ## Sysfs and Oversteer
 
 Attributes live on the **HID** device, not the input node:
