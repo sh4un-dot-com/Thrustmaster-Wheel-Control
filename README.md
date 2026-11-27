@@ -37,8 +37,8 @@ profile you can reuse the next time you race.
 | --- | --- | --- | --- |
 | T150 / T150RS | Bundled `hid-t150` | 270°–1080° | Select PS3 mode before connecting |
 | TMX | Bundled `hid-t150` | 270°–900° | [Run the TMX initializer](docs/linux-driver.md#initialize-a-tmx-on-linux) |
-| T300RS | External `hid-tmff2` | 40°–1080° | [Install the driver and udev rule](docs/wheel-settings.md#t300rs-and-t248-driver-setup) |
-| T248 | External `hid-tmff2` | 140°–900° | [Install the driver and udev rule](docs/wheel-settings.md#t300rs-and-t248-driver-setup) |
+| T300RS | Bundled `hid-tmff2` | 40°–1080° | [Install with `--hid-tmff2`](docs/wheel-settings.md#t300rs-and-t248-driver-setup) |
+| T248 | Bundled `hid-tmff2` | 140°–900° | [Install with `--hid-tmff2`](docs/wheel-settings.md#t300rs-and-t248-driver-setup) |
 
 The table shows the rotation ranges exposed by the supported Linux
 drivers. The desktop app builds with Qt 6, Qt 5, and Qt 4.8 for KDE 4.
@@ -49,25 +49,25 @@ FreeBSD has a T150/TMX kernel module and the `ht150ctl` command-line utility.
 
 Download the `thrustmaster-wheel-control-*.tar.gz` asset and its
 `SHA256SUMS` file from GitHub Releases. Extract the archive and run the
-installation commands from that directory. The archive includes the app,
-game presets, installers and T150/TMX driver source for Linux and FreeBSD.
+installation commands from that directory. The source tree includes the app,
+game presets, T150/TMX drivers for Linux and FreeBSD, and the Linux
+`hid-tmff2` driver and initializer for the T300RS and T248.
 [Latest release](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/releases/latest) ·
 [Development source](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/archive/refs/heads/master.tar.gz)
 
 The install guide includes package commands for CachyOS, Arch Linux,
 Fedora, Debian and Ubuntu, plus instructions for obtaining matching
-FreeBSD kernel sources. For the T300RS and T248, download `hid-tmff2`
-separately with its wheel initializer. The driver guide covers both
-the AUR package and the upstream source install.
+FreeBSD kernel sources. The Linux installer builds the bundled drivers
+using matching kernel headers. DKMS can rebuild them on kernel updates.
 [Downloads and dependencies](docs/install.md) ·
 [T300RS and T248 driver setup](docs/wheel-settings.md#t300rs-and-t248-driver-setup)
 
 ## Quick start on Linux
 
 1. **Install your wheel driver.** For the T150 and TMX, run
-   `sudo ./install.sh` from the repository root with matching kernel
-   headers installed. For the T300RS and T248, set up `hid-tmff2` and
-   its settings permissions. [T150 and TMX installation](docs/linux-driver.md#install-the-driver) ·
+   `sudo ./install.sh` from the extracted directory with matching kernel
+   headers installed. For the T300RS and T248, run
+   `sudo ./install.sh --hid-tmff2`. [T150 and TMX installation](docs/linux-driver.md#install-the-driver) ·
    [T300RS and T248 installation](docs/wheel-settings.md#t300rs-and-t248-driver-setup)
 2. **Build the desktop app.** Install CMake, a C++ compiler and the Qt
    development packages for your distribution, then install the app
@@ -177,6 +177,9 @@ make test-encode
 
 The desktop application uses [GPL-3.0-only](app/COPYING). The T150/TMX
 driver and its support files use [GPL-2.0](LICENSE).
+
+The bundled `hid-tmff2` and `hid-tminit` source retains its upstream
+license files and copyright notices. [Upstream revisions and licenses](third-party/UPSTREAM.md)
 
 The T150/TMX driver started with scarburato’s Linux driver project.
 [Original t150_driver repository](https://github.com/scarburato/t150_driver)

@@ -1,14 +1,39 @@
 #!/bin/sh
-# Install hid-t150 on Linux, or ht150 on FreeBSD.
+# Install the T150/TMX driver, or select hid-tmff2 on Linux.
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+case "${1:-}" in
+-h|--help)
+	echo "Usage: ./install.sh [--hid-tmff2]"
+	echo "Default: T150/TMX. --hid-tmff2: T300RS/T248 on Linux."
+	exit 0
+	;;
+""|--hid-tmff2) ;;
+*)
+	echo "Unknown option: $1. See ./install.sh --help." >&2
+	exit 2
+	;;
+esac
+if [ "$#" -gt 1 ]; then
+	echo "Usage: ./install.sh [--hid-tmff2]" >&2
+	exit 2
+fi
 
 os=$(uname -s)
 case "$os" in
 FreeBSD)
+	if [ "${1:-}" = "--hid-tmff2" ]; then
+		echo "hid-tmff2 requires Linux." >&2
+		exit 1
+	fi
 	exec "$SCRIPT_DIR/freebsd/install.sh" "$@"
 	;;
 Linux)
+	if [ "${1:-}" = "--hid-tmff2" ]; then
+		shift
+		exec bash "$SCRIPT_DIR/packaging/hid-tmff2/driver.sh" install "$@"
+	fi
 	;;
 *)
 	echo "Unsupported OS: $os (Linux and FreeBSD only)" >&2

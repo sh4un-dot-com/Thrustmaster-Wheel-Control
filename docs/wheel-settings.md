@@ -1,50 +1,42 @@
 # Thrustmaster Wheel Control on Linux
 
-The desktop app uses the running wheel driver’s sysfs controls. The
-T150 and TMX use this repository’s `hid-t150`. The T300RS and T248 use
-the external `hid-tmff2` project. [Supported wheels and quick start](../README.md)
+The desktop app uses the running wheel driver's sysfs controls. The
+T150 and TMX use `hid-t150`. The T300RS and T248 use the bundled
+`hid-tmff2` driver. [Supported wheels and quick start](../README.md)
 
 ## T300RS and T248 driver setup
 
-Install `hid-tmff2`, including the wheel initializer described by its
-maintainer. Its force-feedback module is named `hid-tmff-new`. Use the
-kernel headers and compiler for your running kernel.
-[Upstream installation guide](https://github.com/Kimplul/hid-tmff2#installation)
-
-On CachyOS and Arch, install `hid-tmff2-dkms-git` with an AUR helper
-such as `paru -S hid-tmff2-dkms-git`. Install the headers for each kernel
-you use, such as `linux-cachyos-headers` for the standard CachyOS kernel.
-DKMS rebuilds the module on kernel updates when matching headers are
-installed.
-[AUR package](https://aur.archlinux.org/packages/hid-tmff2-dkms-git)
-
-For a source installation, unplug the wheel and install Git, DKMS and
-the [kernel build dependencies](linux-driver.md#dependencies). Clone
-with submodules to download the wheel initializer along with the driver.
-Run these commands from a directory where you can keep the upstream checkout.
+Unplug your wheel and install the
+[matching kernel headers and compiler](linux-driver.md#dependencies).
+In the extracted source directory, run
 
 ```sh
-git clone --recurse-submodules https://github.com/Kimplul/hid-tmff2.git
-(cd hid-tmff2 && sudo ./dkms/dkms-install.sh)
+sudo ./install.sh --hid-tmff2
 ```
 
-The upstream guide also covers a manual build for the running kernel.
-On a Clang-built kernel such as standard CachyOS, use `make LLVM=1`
-and `sudo make LLVM=1 install` with the matching LLVM toolchain.
-Repeat the manual install when you update the kernel.
+The sources include `hid-tmff-new` for force feedback and `hid-tminit-new`
+and `usb-tminit-new` for initialization. DKMS rebuilds the modules when
+matching headers are available for a new kernel. Without DKMS, rerun
+the installer after a kernel update. On Clang-built kernels such as
+CachyOS, install the matching LLVM toolchain.
+[Bundled upstream revisions and licenses](../third-party/UPSTREAM.md)
 
-From the extracted Thrustmaster Wheel Control directory, install the
-settings permissions rule, then reconnect the wheel so udev applies it.
+The installer reuses a complete existing installation, such as the
+AUR package, and adds the app's settings permissions.
+[AUR package](https://aur.archlinux.org/packages/hid-tmff2-dkms-git) ·
+[Upstream setup](https://github.com/Kimplul/hid-tmff2#installation)
 
-```sh
-sudo install -Dm644 app/99-t150-control-tmff2.rules /etc/udev/rules.d/99-t150-control-tmff2.rules
-sudo udevadm control --reload
-```
+For a new bundled installation, the installer configures Linux to prefer
+`hid-tminit-new` over the stock `hid-thrustmaster` module on hotplug.
+Both use the same driver name, and `hid-tminit-new` also initializes
+the T150. Reboot if the installer reports that the stock module is
+already loaded. A stock initializer built into the kernel stays in use.
+Systems that enforce module signing need a trusted signature for these
+modules. [Upstream module and Secure Boot notes](https://github.com/Kimplul/hid-tmff2#installation)
 
-The rule gives local users read and write access to the four settings
-files for the supported USB IDs when bound to `tmff2` or
-`hid-tmff-new`. The corresponding Oversteer permissions rule can also
-provide access.
+Reconnect the wheel so udev applies settings permissions. The rule
+allows writes to `range`, `gain`, `spring_level`, and `damper_level` for
+the supported USB IDs bound to the driver.
 
 ```sh
 lsmod | grep hid_tmff_new
@@ -57,6 +49,17 @@ versions use `/sys/bus/hid/drivers/hid-tmff-new/` instead. After binding,
 the device should have writable `range`, `gain`, `spring_level`, and
 `damper_level` files. If it appears as **Offline** in the app, check
 the USB ID and the driver directory first.
+
+To remove the files managed by the Wheel Control installer, unplug
+the wheel and run
+
+```sh
+sudo ./uninstall.sh --hid-tmff2
+```
+
+Uninstall removes the bundled build, its udev rule, and the initializer
+preference. Use your package manager to remove a driver installed
+through it.
 
 ## Build and desktop integration
 

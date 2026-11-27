@@ -1,7 +1,7 @@
 # Downloads and installation
 
-The project ships a source archive for Linux and FreeBSD. The Linux app,
-T150/TMX drivers, and game presets for all four wheels are in the archive.
+The source tree includes the Linux app, game presets, the Linux and
+FreeBSD T150/TMX drivers, and the Linux `hid-tmff2` driver and initializer.
 
 For a stable version, download the `thrustmaster-wheel-control-*.tar.gz`
 asset and `SHA256SUMS` into the same directory. Check the archive from
@@ -65,10 +65,10 @@ archive and set `-DT150_QT_MAJOR=4`. For example, Ubuntu 18.04 uses
   you can also [build the DKMS RPM](linux-driver.md#fedora-and-rhel-packaging)
   from the same download. TMX owners also need a
   [wheel initializer](linux-driver.md#initialize-a-tmx-on-linux).
-- **T300RS or T248.** Install [hid-tmff2 and the udev rule](wheel-settings.md#t300rs-and-t248-driver-setup).
-  The AUR package and the upstream Git checkout both provide the driver
-  source and its initializer. Install matching kernel headers before
-  building.
+- **T300RS or T248.** Run `sudo ./install.sh --hid-tmff2` from the
+  extracted directory. Install [matching kernel headers and compiler](linux-driver.md#dependencies)
+  first if you need to build the driver.
+  [T300RS and T248 setup and removal](wheel-settings.md#t300rs-and-t248-driver-setup)
 
 ## FreeBSD T150 and TMX
 

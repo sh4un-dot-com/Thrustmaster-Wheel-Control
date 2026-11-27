@@ -1,0 +1,10 @@
+build/*
+.vscode
+.idea
+*.o
+*.ko
+*.mod*
+*.orig
+*.cmd
+Module.symvers
+modules.order
