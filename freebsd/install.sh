@@ -16,11 +16,10 @@ if [ "$(id -u)" -ne 0 ]; then
 	exit 1
 fi
 
-if [ ! -f /usr/src/sys/conf/kmod.mk ] && [ -z "${SYSDIR:-}" ]; then
+if [ ! -f "${SYSDIR:-/usr/src/sys}/conf/kmod.mk" ]; then
 	echo "FreeBSD kernel source is required to build ht150.ko." >&2
-	echo "  pkg install git" >&2
-	echo "  git clone --depth 1 https://git.freebsd.org/src.git /usr/src" >&2
-	echo "Or set SYSDIR to an existing sys tree." >&2
+	echo "Install the source matching $(freebsd-version -r) under /usr/src," >&2
+	echo "or set SYSDIR to its sys directory. See docs/freebsd.md." >&2
 	exit 1
 fi
 

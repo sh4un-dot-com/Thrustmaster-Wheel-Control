@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Thrustmaster Wheel Settings
+Name=Thrustmaster Wheel Control
 Comment=Configure a Thrustmaster T150, TMX, T300RS or T248 racing wheel
 Exec=t150-control
 Icon=t150-control

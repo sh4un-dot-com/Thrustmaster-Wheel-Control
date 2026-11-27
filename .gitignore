@@ -22,6 +22,7 @@ freebsd/@
 freebsd/machine
 freebsd/x86
 freebsd/amd64
+freebsd/i386
 freebsd/hid_if.h
 freebsd/bus_if.h
 freebsd/device_if.h

@@ -18,8 +18,14 @@ SYSDIR=	${_dir:tA}
 
 KMOD=	ht150
 SRCS=	ht150.c ht150_ff.c ht150init.c
-SRCS+=	opt_hid.h opt_evdev.h opt_usb.h
+SRCS+=	opt_hid.h opt_evdev.h opt_kbd.h opt_usb.h
 SRCS+=	bus_if.h device_if.h hid_if.h
 CFLAGS+= -I${.CURDIR}/../common -I${.CURDIR} -DEVDEV_SUPPORT
+
+# Newer evdev versions let drivers set permissions for their own nodes.
+EVDEV_CDEV_MODE!=	grep -c 'evdev_set_cdev_mode(' "${SYSDIR}/dev/evdev/evdev.h" || true
+.if ${EVDEV_CDEV_MODE} != 0
+CFLAGS+=	-DHAVE_EVDEV_SET_CDEV_MODE
+.endif
 
 .include "${SYSDIR}/conf/kmod.mk"

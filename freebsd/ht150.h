@@ -6,8 +6,8 @@
 #include <sys/sx.h>
 #include <sys/sysctl.h>
 
+#include <dev/evdev/evdev.h>
 #include <dev/hid/hidmap.h>
-#include <dev/evdev/input.h>
 
 #include "t150_packets.h"
 

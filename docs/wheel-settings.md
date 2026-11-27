@@ -1,4 +1,4 @@
-# Thrustmaster Wheel Settings on Linux
+# Thrustmaster Wheel Control on Linux
 
 The desktop app uses the running wheel driver’s sysfs controls. The
 T150 and TMX use this repository’s `hid-t150`. The T300RS and T248 use
@@ -11,8 +11,30 @@ maintainer. Its force-feedback module is named `hid-tmff-new`. Use the
 kernel headers and compiler for your running kernel.
 [Upstream installation guide](https://github.com/Kimplul/hid-tmff2#installation)
 
-Install the settings permissions rule from this repository as root, then
-reconnect the wheel so udev applies it.
+On CachyOS and Arch, install `hid-tmff2-dkms-git` with an AUR helper
+such as `paru -S hid-tmff2-dkms-git`. Install the headers for each kernel
+you use, such as `linux-cachyos-headers` for the standard CachyOS kernel.
+DKMS rebuilds the module on kernel updates when matching headers are
+installed.
+[AUR package](https://aur.archlinux.org/packages/hid-tmff2-dkms-git)
+
+For a source installation, unplug the wheel and install Git, DKMS and
+the [kernel build dependencies](linux-driver.md#dependencies). Clone
+with submodules to download the wheel initializer along with the driver.
+Run these commands from a directory where you can keep the upstream checkout.
+
+```sh
+git clone --recurse-submodules https://github.com/Kimplul/hid-tmff2.git
+(cd hid-tmff2 && sudo ./dkms/dkms-install.sh)
+```
+
+The upstream guide also covers a manual build for the running kernel.
+On a Clang-built kernel such as standard CachyOS, use `make LLVM=1`
+and `sudo make LLVM=1 install` with the matching LLVM toolchain.
+Repeat the manual install when you update the kernel.
+
+From the extracted Thrustmaster Wheel Control directory, install the
+settings permissions rule, then reconnect the wheel so udev applies it.
 
 ```sh
 sudo install -Dm644 app/99-t150-control-tmff2.rules /etc/udev/rules.d/99-t150-control-tmff2.rules
@@ -43,7 +65,7 @@ and install the app for your account. Choose Qt 6 for current Plasma,
 Qt 5 for older systems, or Qt 4.8 for KDE 4 with the corresponding
 `-DT150_QT_MAJOR=6`, `5`, or `4` configure option.
 
-The install adds **Thrustmaster Wheel Settings** to the application
+The install adds **Thrustmaster Wheel Control** to the application
 menu. The program can also be run directly from the build directory as
 `./t150-control`. Run it from the desktop session as your own user.
 

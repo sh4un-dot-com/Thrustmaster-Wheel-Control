@@ -161,7 +161,7 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driversDirector
     : m_driversDirectory(driversDirectory), m_operation(0), m_model(T150),
       m_edited(false), m_loading(false)
 {
-    setWindowTitle(tr("Thrustmaster Wheel Settings"));
+    setWindowTitle(tr("Thrustmaster Wheel Control"));
     resize(1000, 690);
     setMinimumSize(740, 490);
 
@@ -179,7 +179,7 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driversDirector
     header->addWidget(wheelIcon);
     QVBoxLayout *headings = new QVBoxLayout;
     headings->setSpacing(1);
-    QLabel *heading = new QLabel(tr("Wheel settings"), panel);
+    QLabel *heading = new QLabel(tr("Wheel Control"), panel);
     makeHeading(heading, 10);
     QLabel *models = new QLabel(tr("Thrustmaster T150, TMX, T300RS and T248"), panel);
     models->setObjectName("secondaryText");
@@ -348,7 +348,7 @@ SettingsWindow::SettingsWindow(const QIcon &icon, const QString &driversDirector
     m_tray = new QSystemTrayIcon(icon, this);
     m_tray->setToolTip(windowTitle());
     QMenu *trayMenu = new QMenu(this);
-    trayMenu->addAction(tr("Show wheel settings"), this, SLOT(showSettings()));
+    trayMenu->addAction(tr("Show Wheel Control"), this, SLOT(showSettings()));
     trayMenu->addSeparator();
     trayMenu->addAction(tr("Quit"), qApp, SLOT(quit()));
     m_tray->setContextMenu(trayMenu);

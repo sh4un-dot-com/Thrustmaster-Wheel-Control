@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Thrustmaster Wheel Settings
-Comment=Start the wheel settings app in the system tray
+Name=Thrustmaster Wheel Control
+Comment=Start Thrustmaster Wheel Control in the system tray
 Exec=t150-control --tray
 Icon=t150-control
 Terminal=false

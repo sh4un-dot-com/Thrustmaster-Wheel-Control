@@ -11,7 +11,7 @@ application and the T300RS/T248 setup are covered separately.
 | Wheel | USB ID after init | Rotation | Mode / init |
 |-------|-------------------|----------|-------------|
 | T150 / T150RS | `044f:b677` | 270°–1080° | Slide the switch to **PS3** before plugging in |
-| TMX | `044f:b67f` | 270°–900° | Linux: [TMX-Driver](https://github.com/emtek995/TMX-driver) or [tmdrv](https://github.com/her001/tmdrv) first. FreeBSD: `ht150init` in `ht150.ko` |
+| TMX | `044f:b67f` | 270°–900° | Linux: [initialize the TMX](#initialize-a-tmx-on-linux). FreeBSD: `ht150init` in `ht150.ko` |
 
 A T150 first appears as boot identity `044f:b65d` (“Thrustmaster FFB
 Wheel”). From Linux 5.13 the in-tree `hid-thrustmaster` driver sends
@@ -21,8 +21,35 @@ still a separate step on Linux.
 
 Always plug the wheel **directly** into a USB port on the machine.
 
+### Initialize a TMX on Linux
+
+[Download and extract tmdrv](https://github.com/her001/tmdrv/archive/refs/heads/master.tar.gz).
+Install Python 3, its libusb1 bindings, and the joystick tools.
+
+```sh
+# Arch Linux / CachyOS
+sudo pacman -S python-libusb1 joyutils
+
+# Fedora
+sudo dnf install python3-libusb1 linuxconsoletools
+
+# Debian / Ubuntu
+sudo apt install python3-usb1 joystick
+```
+
+With the TMX connected, run this from the extracted tmdrv directory.
+
+```sh
+sudo python3 tmdrv.py -d thrustmaster_tmx
+```
+
+The wheel should re-enumerate as `044f:b67f`. The `hid-t150` driver
+provides force feedback after initialization.
+[tmdrv usage](https://github.com/her001/tmdrv#usage)
+
 ## Install the driver
 
+Download and extract the [release source archive](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/releases/latest) first.
 Needs matching kernel headers and a compiler. Clang-built kernels
 (CachyOS and some custom kernels) are detected from
 `CONFIG_CC_IS_CLANG`; the Makefile then passes `LLVM=1`. Stock Fedora
@@ -46,8 +73,11 @@ On Linux the script:
 ### Dependencies
 
 ```sh
-# Arch / CachyOS
-sudo pacman -S linux-headers gcc make          # or linux-cachyos-headers
+# Stock Arch kernel
+sudo pacman -S linux-headers gcc make
+
+# Standard CachyOS kernel
+sudo pacman -S linux-cachyos-headers clang llvm lld make
 sudo pacman -S dkms                            # optional, recommended
 
 # Fedora / RHEL / CentOS Stream / Rocky / Alma
@@ -187,7 +217,7 @@ Linux force-feedback uploads go out on the interrupt OUT endpoint.
 | CachyOS / Arch Linux | `hid-t150` | **Yes** — T150RS firmware 35 |
 | Fedora / RHEL-like | same `hid-t150` kmod | Install/DKMS/SELinux/Secure Boot support is in-tree; no Fedora box was used here |
 | Other Linux | same kmod | Expected to match CachyOS if headers and udev work |
-| FreeBSD 13.1+ | `ht150.ko` | Sources and install script are in-tree; **not** built or plugged in on FreeBSD here |
+| FreeBSD 13.1+ | `ht150.ko` | Installer and module load verified on 14.4-RELEASE amd64 in a VM. Physical wheel testing is pending. |
 
 ## Sysfs and Oversteer
 
@@ -295,9 +325,10 @@ sudo dnf install kernel-devel-$(uname -r) gcc make elfutils-libelf-devel dkms
 sudo ./install.sh
 ```
 
-DKMS RPM from this tree (needs `rpm-build`):
+Build the DKMS RPM from the extracted sources:
 
 ```sh
+sudo dnf install rpm-build systemd-rpm-macros
 ./packaging/fedora/build-rpm.sh
 sudo dnf install ~/rpmbuild/RPMS/noarch/t150-dkms-*.rpm
 ```
@@ -332,9 +363,9 @@ sudo /usr/lib/udev/hid-t150-rebind 0003:044F:B677.0028
 
 The driver symlink should end in `hid-t150`.
 
-**Wheel stays `044f:b65d`.** T150: set the switch to PS3, unplug,
-replug. Confirm `hid-thrustmaster` ran (`dmesg | grep -i thrust`).
-TMX: load TMX-Driver or tmdrv first.
+**Wheel stays `044f:b65d`.** T150 owners should switch to PS3 mode,
+unplug, and reconnect. Check `dmesg | grep -i thrust` for
+`hid-thrustmaster`. For a TMX, [run tmdrv](#initialize-a-tmx-on-linux).
 
 **Module missing after a reboot or kernel update.**
 `lsmod | grep hid_t150` empty: `sudo ./install.sh` again. Install

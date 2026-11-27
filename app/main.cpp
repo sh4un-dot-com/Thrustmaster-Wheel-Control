@@ -19,7 +19,7 @@ int main(int argc, char **argv)
     app.setOrganizationName("t150-driver-x");
     app.setApplicationName("t150-control");
 #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    app.setApplicationDisplayName(QCoreApplication::translate("SettingsWindow", "Thrustmaster Wheel Settings"));
+    app.setApplicationDisplayName(QCoreApplication::translate("SettingsWindow", "Thrustmaster Wheel Control"));
 #endif
 #if QT_VERSION >= QT_VERSION_CHECK(5, 7, 0)
     app.setDesktopFileName("t150-control");

@@ -4,32 +4,57 @@ FreeBSD uses `ht150.ko`, a hidbus module for `044f:b677` / `044f:b67f`, plus
 `ht150init` for the `044f:b65d` boot identity (same GET 73 / SET 83
 sequence as Linux `hid-thrustmaster`).
 
-It has **not** been hardware-tested on FreeBSD in this tree. Packet
-encode in `common/` matches the Linux driver that *was* tested.
+The module build, load, and uninstall were verified on FreeBSD
+14.4-RELEASE amd64 in a virtual machine. Hardware validation on FreeBSD
+is pending. Packet encoding in `common/` matches the Linux driver tested
+on the T150RS.
 
-Needs:
+## Install
 
-- FreeBSD 13.1+ (usbhid `USB_REQUEST` ioctl for vendor GET/SET)
-- Kernel source (`/usr/src/sys` or `SYSDIR`) to build the kmod
-- `hw.usb.usbhid.enable=1` in `/boot/loader.conf` (required on 14;
-  15 defaults usbhid on)
-- `EVDEV_SUPPORT` in the kernel (GENERIC has it)
+Download and extract the [project source archive](install.md). The
+driver uses `usbhid` vendor requests available since FreeBSD 13.1 and
+requires `EVDEV_SUPPORT`, which the GENERIC kernel includes.
+
+You need the kernel source for the running kernel. Select the `src`
+component when installing FreeBSD, or obtain it separately. For an
+unmodified release kernel, download its `src.txz` from the FreeBSD
+release directory for your version and architecture. Check your running
+version with `freebsd-version -r` and compare the archive's SHA-256 to
+the release directory's `MANIFEST` before extracting. For an amd64
+FreeBSD 14.4-RELEASE system, run these commands in a root `sh` shell.
 
 ```sh
-sudo ./install.sh
+fetch https://download.freebsd.org/releases/amd64/14.4-RELEASE/src.txz
+fetch https://download.freebsd.org/releases/amd64/14.4-RELEASE/MANIFEST
+test "$(sha256 -q src.txz)" = "$(awk '$1 == "src.txz" {print $2}' MANIFEST)" &&
+    tar -xpf src.txz -C /
 ```
 
-That builds `/boot/modules/ht150.ko`, installs `ht150ctl` and a devd
-snippet, appends `hw.usb.usbhid.enable=1` if missing, and adds `ht150`
-to `kld_list`. Reboot the first time usbhid is enabled. If the wheel is
-already plugged when you `kldload ht150`, unplug and replug so hidbus
-re-probes (`ht150` beats `hgame` at `BUS_PROBE_DEFAULT`).
+For a patched or custom kernel, use the matching FreeBSD source tree.
+The driver installer uses `/usr/src/sys` by default. Set `SYSDIR` to
+the matching `sys` directory if you keep the source elsewhere.
+[FreeBSD release downloads](https://download.freebsd.org/releases/) ·
+[FreeBSD source guide](https://docs.freebsd.org/en/books/handbook/mirrors/#git)
 
-Put the user in group `games` so `/dev/input/event*` is writable (same
-as `hgame`):
+From the extracted project directory, start a root shell with `su -m root`
+and run `./install.sh`. If `sudo` is installed, use `sudo ./install.sh`.
+
+The installer builds `/boot/modules/ht150.ko`, installs `ht150ctl` and a
+devd rule, configures `usbhid` and adds `ht150` to `kld_list`. Reboot the
+first time usbhid is enabled. If the wheel is already connected, unplug
+and replug it so hidbus re-probes the device.
+
+To give your regular account access to `/dev/input/event*`, run
+`pw groupmod games -m your-login` as root with your login name. Sign out
+and back in for the new group membership to take effect.
+
+On FreeBSD versions that create the wheel node as `root:wheel` with
+mode `0600`, look up the wheel with
+`sysctl kern.evdev.input | grep -i thrustmaster`. As root, run
+`chgrp games /dev/input/eventN` and `chmod 660 /dev/input/eventN` with
+the event number for your wheel. Repeat after reconnecting it.
 
 ```sh
-sudo pw groupmod games -m "$USER"
 ht150ctl
 ht150ctl range 900
 ht150ctl preset drift

@@ -76,8 +76,10 @@ ht150_final_cb(HIDMAP_CB_ARGS)
 
 	if (HIDMAP_CB_GET_STATE() == HIDMAP_CB_IS_ATTACHING) {
 		evdev_support_prop(evdev, INPUT_PROP_DIRECT);
+#ifdef HAVE_EVDEV_SET_CDEV_MODE
 		evdev_set_cdev_mode(evdev, UID_ROOT, GID_GAMES,
 		    S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
+#endif
 	}
 	return (ENOSYS);
 }

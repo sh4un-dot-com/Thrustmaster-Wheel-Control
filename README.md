@@ -1,35 +1,77 @@
-# Thrustmaster Wheel Settings
+# Thrustmaster Wheel Control
 
-Configure a **T150, TMX, T300RS, or T248** from KDE Plasma on Linux. The
-app ships 86 game presets for each model, plus manual controls and saved
-profiles. It has light and dark themes and can stay in the system tray.
+**Force feedback and game presets for Thrustmaster racing wheels on Linux.**
 
-<a href="docs/screenshots/wheel-settings-light.png"><img src="docs/screenshots/wheel-settings-light.png" width="49%" alt="T300RS wheel controls for Assetto Corsa in the light theme"></a>
-<a href="docs/screenshots/game-settings-dark.png"><img src="docs/screenshots/game-settings-dark.png" width="49%" alt="T248 on-wheel and in-game settings for Assetto Corsa in the dark theme"></a>
+Set up your **T150, T150RS, TMX, T300RS, or T248** for sim racing on KDE
+Plasma. Pick a game, apply the wheel settings, then dial in steering
+rotation and force feedback (FFB) to your liking. Save your setup as a
+profile you can reuse the next time you race.
 
-This fork also maintains the Linux `hid-t150` and FreeBSD `ht150`
-drivers for the T150 and TMX. It adds driver presets, Oversteer-compatible
-settings, and Fedora DKMS packaging. [Original project](https://github.com/scarburato/t150_driver)
+[Download the latest release](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/releases/latest) ·
+[Check wheel compatibility](#supported-wheels) ·
+[Install on Linux](#quick-start-on-linux) ·
+[Explore game presets](#game-presets)
+
+<a href="docs/screenshots/wheel-settings-light.png"><img src="docs/screenshots/wheel-settings-light.png" width="49%" alt="Light theme showing T300RS steering rotation and force feedback controls for Assetto Corsa"></a>
+<a href="docs/screenshots/game-settings-dark.png"><img src="docs/screenshots/game-settings-dark.png" width="49%" alt="Dark theme showing T248 on-wheel values and Assetto Corsa settings in the In-game settings tab"></a>
+
+## What you can do
+
+- **Set up a game quickly.** Search 86 titles for each supported wheel.
+  The preset catalog is bundled with the app, so you can browse it
+  offline and preview settings before connecting the wheel.
+- **Fine-tune the wheel.** Set steering rotation, overall FFB gain,
+  and spring and damper strength. The T150 and TMX also let you
+  adjust the wheel’s own centering force. Use **Read wheel** to see
+  the driver’s current values before making changes.
+- **Keep your preferred setups.** Save a profile with your own settings
+  so you can switch back to a familiar setup after trying another game
+  or car.
+- **Keep controls close on Plasma.** Open the app from the application
+  menu or the steering-wheel system tray icon. Choose a light or dark
+  theme and optionally start the app in the tray at login.
 
 ## Supported wheels
 
-| Wheel | Linux driver | Rotation | Setup |
+| Thrustmaster wheel | Linux driver | Steering rotation | What to do before first use |
 | --- | --- | --- | --- |
-| T150 / T150RS | `hid-t150` | 270°–1080° | Select PS3 mode before connecting |
-| TMX | `hid-t150` | 270°–900° | Initialize the wheel on Linux before binding the driver |
-| T300RS | `hid-tmff2` | 40°–1080° | Install the external driver and its settings permissions |
-| T248 | `hid-tmff2` | 140°–900° | Install the external driver and its settings permissions |
+| T150 / T150RS | Bundled `hid-t150` | 270°–1080° | Select PS3 mode before connecting |
+| TMX | Bundled `hid-t150` | 270°–900° | [Run the TMX initializer](docs/linux-driver.md#initialize-a-tmx-on-linux) |
+| T300RS | External `hid-tmff2` | 40°–1080° | [Install the driver and udev rule](docs/wheel-settings.md#t300rs-and-t248-driver-setup) |
+| T248 | External `hid-tmff2` | 140°–900° | [Install the driver and udev rule](docs/wheel-settings.md#t300rs-and-t248-driver-setup) |
+
+The table shows the rotation ranges exposed by the supported Linux
+drivers. The desktop app builds with Qt 6, Qt 5, and Qt 4.8 for KDE 4.
+FreeBSD has a T150/TMX kernel module and the `ht150ctl` command-line utility.
+[FreeBSD installation guide](docs/freebsd.md#install)
+
+## Download
+
+Download the `thrustmaster-wheel-control-*.tar.gz` asset and its
+`SHA256SUMS` file from GitHub Releases. Extract the archive and run the
+installation commands from that directory. The archive includes the app,
+game presets, installers and T150/TMX driver source for Linux and FreeBSD.
+[Latest release](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/releases/latest) ·
+[Development source](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/archive/refs/heads/master.tar.gz)
+
+The install guide includes package commands for CachyOS, Arch Linux,
+Fedora, Debian and Ubuntu, plus instructions for obtaining matching
+FreeBSD kernel sources. For the T300RS and T248, download `hid-tmff2`
+separately with its wheel initializer. The driver guide covers both
+the AUR package and the upstream source install.
+[Downloads and dependencies](docs/install.md) ·
+[T300RS and T248 driver setup](docs/wheel-settings.md#t300rs-and-t248-driver-setup)
 
 ## Quick start on Linux
 
-1. Install the driver for your wheel. For the T150 and TMX, run
+1. **Install your wheel driver.** For the T150 and TMX, run
    `sudo ./install.sh` from the repository root with matching kernel
-   headers installed. For the T300RS and T248, follow the external
-   driver and udev setup. [T150 and TMX driver guide](docs/linux-driver.md) ·
-   [T300RS and T248 setup](docs/wheel-settings.md#t300rs-and-t248-driver-setup)
-2. Build and install the desktop app with CMake, a C++ compiler, and Qt
-   Widgets and D-Bus development packages. The default build selects Qt
-   6 or Qt 5 when available. Qt 4.8 is supported for KDE 4.
+   headers installed. For the T300RS and T248, set up `hid-tmff2` and
+   its settings permissions. [T150 and TMX installation](docs/linux-driver.md#install-the-driver) ·
+   [T300RS and T248 installation](docs/wheel-settings.md#t300rs-and-t248-driver-setup)
+2. **Build the desktop app.** Install CMake, a C++ compiler and the Qt
+   development packages for your distribution, then install the app
+   for your account. [Desktop app dependencies](docs/install.md#linux-desktop-app)
 
    ```sh
    mkdir -p build/t150-control
@@ -41,33 +83,78 @@ settings, and Fedora DKMS packaging. [Original project](https://github.com/scarb
    )
    ```
 
-3. Open **Thrustmaster Wheel Settings** from the application menu. Select
-   the connected wheel and choose a game. Click **Apply to wheel** to send
-   the driver settings. Double-click a preset to apply it directly.
+3. **Apply your first preset.** Open **Thrustmaster Wheel Control**
+   from the application menu, select the connected wheel, and choose
+   your game. Click **Apply to wheel** or double-click the preset.
+   Use the **In-game settings** tab to finish setup in the game.
 
-KDE 4 builds use `-DT150_QT_MAJOR=4` at configure time. The app can also
-start in the tray at login. [Desktop setup and autostart](docs/wheel-settings.md)
+For KDE 4, add `-DT150_QT_MAJOR=4` to the CMake configure command.
+[Desktop setup and tray autostart](docs/wheel-settings.md#build-and-desktop-integration)
 
 ## Game presets
 
-The app applies steering rotation, global gain, spring and damper
-scaling. The T150 and TMX also expose hardware centering. The
-**In-game settings** tab shows the values to enter in the game and the
-T248’s on-wheel menu values where applicable. For guides with per-car
-rotation, choose whether to keep the current angle or enter a new one.
+The catalogs cover circuit racing, rally, and driving simulators,
+including **Assetto Corsa**, **Assetto Corsa Competizione**,
+**Automobilista 2**, **Le Mans Ultimate**, **DiRT Rally 2.0**,
+**EA Sports WRC**, **BeamNG.drive**, and **Euro Truck Simulator 2**.
+Each title has wheel-specific values and a link to its original
+calibration guide by Brian Koponen.
+[Brian Koponen’s sim racing guides](https://www.briankoponen.com/simracing.html) ·
+[Browse the full preset catalogs](docs/wheel-settings.md#game-preset-catalogs)
 
-Each preset links to
-its original guide for calibration and game-specific setup.
-[Guide index](https://www.briankoponen.com/simracing.html) ·
-[Catalog and settings reference](docs/wheel-settings.md#game-preset-catalogs)
+| Game | Wheel | Example preset values |
+| --- | --- | --- |
+| Assetto Corsa | T300RS | 1080° steering rotation and 75% overall FFB gain |
+| GRID 2 | T300RS | 180° steering rotation and 75% overall FFB gain |
+| Assetto Corsa Competizione | T248 | 65% overall FFB gain, with the current rotation kept by default and individual GT3 and GT4 angles listed |
+
+**Apply to wheel** sends the wheel settings to the driver. Enter the
+values from **In-game settings** in the game’s menus. T248 presets also
+show the wheel’s physical **ROT**, **FORCE**, and **FFB** menu values
+where the guide provides them. When a guide specifies different steering
+angles by car, you can keep the current rotation or enter the angle
+for the car you’re driving.
+
+## Linux and FreeBSD T150/TMX drivers
+
+The bundled Linux `hid-t150` driver supports wheel input and Linux
+force-feedback effects such as constant force, spring, damper, and
+periodic effects. Its settings are also compatible with Oversteer.
+Use `t150-preset` to switch wheel feel from the command line, or
+build the Fedora DKMS RPM to manage kernel rebuilds. [Linux driver guide](docs/linux-driver.md)
+
+The FreeBSD `ht150.ko` driver provides wheel inputs, adjustable settings
+and a force-feedback test through `ht150ctl`. In-game force feedback
+through evdev is unavailable on stock FreeBSD.
+[FreeBSD driver guide](docs/freebsd.md)
+
+## Troubleshooting and feedback
+
+- **The wheel shows as Offline.** Confirm the wheel has initialized and
+  check which driver owns the device. For `hid-tmff2`, reconnect the wheel
+  after installing the permissions rule.
+  [T150/TMX detection](docs/linux-driver.md#confirm-the-driver-owns-the-wheel) ·
+  [T300RS/T248 detection and permissions](docs/wheel-settings.md#t300rs-and-t248-driver-setup)
+- **A T150 or TMX steers, but has no force feedback.** Check whether
+  Linux bound the wheel to `hid-generic` and follow the rebind steps.
+  [Linux driver troubleshooting](docs/linux-driver.md#troubleshooting)
+
+If you run into a setup problem, share your wheel model, Linux
+distribution or FreeBSD release, kernel version, and the game if
+relevant. To suggest a preset update, include a link to the settings guide.
+[Report a problem or suggest a preset](https://github.com/sh4un-dot-com/thustmaster-t150_driver_linux/issues)
 
 ## Verification
 
-The T150RS was tested on hardware with firmware 35. The desktop app
-builds with Qt 4.8, Qt 5 and Qt 6. The Plasma launcher and tray were
-verified on Wayland, and the Qt 4.8 tray was tested on X11. App detection
-and settings writes for all four models are covered by simulated sysfs
-tests. Physical T300RS and T248 validation is pending.
+- **Hardware.** The T150RS was tested with firmware 35. Physical TMX,
+  T300RS, and T248 validation is pending.
+- **Desktop app.** Builds and tests passed with Qt 4.8, Qt 5, and Qt 6.
+  The Plasma launcher and tray were verified on Wayland, and the Qt 4.8
+  tray was tested on X11. Simulated sysfs tests cover detection and
+  settings writes for all four models.
+- **FreeBSD.** The FreeBSD 14.4 VM test verified the driver build, load,
+  and uninstall, along with installation of `ht150ctl` and the devd
+  rule. Physical FreeBSD wheel testing is pending.
 
 Run the test suite from the app build directory and the encoder check
 from the repository root.
@@ -81,6 +168,7 @@ make test-encode
 
 | Guide | Contents |
 | --- | --- |
+| [Downloads and dependencies](docs/install.md) | Source download, package commands, and installation paths for Linux and FreeBSD |
 | [Desktop app and presets](docs/wheel-settings.md) | Qt builds, tray autostart, T300RS/T248 driver permissions, profiles and catalogs |
 | [Linux T150 and TMX driver](docs/linux-driver.md) | Initialization, DKMS, sysfs, Fedora packaging and troubleshooting |
 | [FreeBSD T150 and TMX driver](docs/freebsd.md) | `ht150.ko`, `ht150ctl`, sysctl settings and force-feedback limits |
@@ -89,3 +177,6 @@ make test-encode
 
 The desktop application uses [GPL-3.0-only](app/COPYING). The T150/TMX
 driver and its support files use [GPL-2.0](LICENSE).
+
+The T150/TMX driver started with scarburato’s Linux driver project.
+[Original t150_driver repository](https://github.com/scarburato/t150_driver)
